@@ -1,0 +1,17 @@
+# Edit User, Group and paths before placing in /etc/systemd/system/erp-site.service
+[Unit]
+Description=ERP AI website (Python + PostgreSQL)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+Group=YOUR_LINUX_USER
+WorkingDirectory=/opt/erp_site
+# Database credentials are read from /opt/erp_site/.env (chmod 600)
+ExecStart=/opt/erp_site/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 3000 --workers 1 --proxy-headers
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

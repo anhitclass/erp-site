@@ -1,0 +1,37 @@
+<!doctype html><body style="margin:0"><canvas id="c" width="900" height="900" style="width:900px;height:900px"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { createRenderer } from '/src/three/kit.js';
+import { models, views } from '/src/three/models.js';
+const canvas = document.getElementById('c');
+const { renderer, scene } = createRenderer(canvas, { extent: 7 });
+renderer.setSize(900, 900, false);
+const camera = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 100);
+window.names = Object.keys(models);
+window.shoot = (name) => {
+  const group = new THREE.Group();
+  models[name](group);
+  scene.add(group);
+  const [turn, lift] = views[name] || [0.6, 0.5];
+  const dir = new THREE.Vector3(Math.sin(turn) * Math.cos(lift), Math.sin(lift), Math.cos(turn) * Math.cos(lift));
+  camera.position.copy(dir.multiplyScalar(40));
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
+  group.updateMatrixWorld(true);
+  // Frame every model tightly: measure its vertices as the camera sees them.
+  const box = new THREE.Box2();
+  const v = new THREE.Vector3();
+  group.traverse((m) => {
+    if (!m.isMesh) return;
+    const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).applyMatrix4(camera.matrixWorldInverse); box.expandByPoint(new THREE.Vector2(v.x, v.y)); }
+  });
+  const c = box.getCenter(new THREE.Vector2()); const s = box.getSize(new THREE.Vector2()); const h = Math.max(s.x, s.y) / 2 * 1.02;
+  Object.assign(camera, { left: c.x - h, right: c.x + h, top: c.y + h, bottom: c.y - h });
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  const url = canvas.toDataURL('image/webp', 0.9);
+  scene.remove(group);
+  return url;
+};
+</script>

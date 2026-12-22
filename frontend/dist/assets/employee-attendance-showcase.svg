@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">Employee attendance mobile app showcase</title>
+  <desc id="desc">Four mobile application screens showing workforce dashboard, attendance check-in, leave requests and internal updates.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eef7ff"/><stop offset="1" stop-color="#edf9f5"/></linearGradient>
+    <linearGradient id="hero" x1="0" x2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#0ea5a4"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0f2d45" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1400" height="720" rx="40" fill="url(#bg)"/>
+  <circle cx="1260" cy="90" r="170" fill="#d9ecff" opacity=".7"/>
+  <circle cx="130" cy="630" r="190" fill="#d9f4e9" opacity=".75"/>
+  <text x="62" y="72" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0f2740">Employee Workforce Mobile App</text>
+  <text x="62" y="110" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#587188">Attendance • Leave • Internal Communication • Team Dashboard</text>
+
+  <!-- Phone 1 -->
+  <g transform="translate(60 150)" filter="url(#shadow)">
+    <rect width="285" height="500" rx="42" fill="#10283c"/>
+    <rect x="10" y="10" width="265" height="480" rx="34" fill="#f8fbfe"/>
+    <rect x="100" y="17" width="86" height="18" rx="9" fill="#10283c"/>
+    <text x="32" y="72" font-family="Arial" font-size="13" fill="#6b8294">Good morning</text>
+    <text x="32" y="96" font-family="Arial" font-size="22" font-weight="700" fill="#10283c">Team Dashboard</text>
+    <rect x="28" y="118" width="229" height="74" rx="18" fill="url(#hero)"/>
+    <text x="46" y="145" font-family="Arial" font-size="12" fill="#dcecff">Today</text>
+    <text x="46" y="173" font-family="Arial" font-size="22" font-weight="700" fill="#fff">Present • 09:12 AM</text>
+    <g font-family="Arial" text-anchor="middle">
+      <rect x="28" y="212" width="68" height="72" rx="14" fill="#e7f1ff"/><text x="62" y="242" font-size="22" font-weight="700" fill="#2563eb">24</text><text x="62" y="263" font-size="10" fill="#60778a">Present</text>
+      <rect x="108" y="212" width="68" height="72" rx="14" fill="#e7f8f0"/><text x="142" y="242" font-size="22" font-weight="700" fill="#079669">2</text><text x="142" y="263" font-size="10" fill="#60778a">Leave</text>
+      <rect x="188" y="212" width="68" height="72" rx="14" fill="#fff2e8"/><text x="222" y="242" font-size="22" font-weight="700" fill="#ea7c19">1</text><text x="222" y="263" font-size="10" fill="#60778a">Pending</text>
+    </g>
+    <text x="28" y="320" font-family="Arial" font-size="13" font-weight="700" fill="#10283c">Quick actions</text>
+    <g font-family="Arial" font-size="11" font-weight="700" fill="#324e62">
+      <rect x="28" y="338" width="108" height="56" rx="14" fill="#eef4fb"/><circle cx="48" cy="366" r="9" fill="#2563eb"/><text x="65" y="370">Attendance</text>
+      <rect x="148" y="338" width="108" height="56" rx="14" fill="#eef8f4"/><circle cx="168" cy="366" r="9" fill="#0ea57c"/><text x="185" y="370">Leave</text>
+      <rect x="28" y="406" width="108" height="56" rx="14" fill="#f2efff"/><circle cx="48" cy="434" r="9" fill="#7c55dc"/><text x="65" y="438">Updates</text>
+      <rect x="148" y="406" width="108" height="56" rx="14" fill="#fff4ea"/><circle cx="168" cy="434" r="9" fill="#ed8b2f"/><text x="185" y="438">Profile</text>
+    </g>
+  </g>
+
+  <!-- Phone 2 -->
+  <g transform="translate(385 150)" filter="url(#shadow)">
+    <rect width="285" height="500" rx="42" fill="#10283c"/><rect x="10" y="10" width="265" height="480" rx="34" fill="#f8fbfe"/><rect x="100" y="17" width="86" height="18" rx="9" fill="#10283c"/>
+    <text x="32" y="76" font-family="Arial" font-size="22" font-weight="700" fill="#10283c">Attendance</text>
+    <rect x="28" y="105" width="229" height="190" rx="24" fill="#e8f4ff"/>
+    <circle cx="142" cy="175" r="46" fill="#d4e8ff"/><circle cx="142" cy="175" r="32" fill="#2563eb"/><path d="M128 176l9 9 20-23" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="142" y="241" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#17344a">Checked in</text>
+    <text x="142" y="266" text-anchor="middle" font-family="Arial" font-size="12" fill="#637c8e">09:12 AM • Office</text>
+    <text x="28" y="330" font-family="Arial" font-size="13" font-weight="700" fill="#10283c">Today’s activity</text>
+    <rect x="28" y="348" width="229" height="52" rx="14" fill="#fff" stroke="#d9e4ea"/><circle cx="50" cy="374" r="8" fill="#1bb887"/><text x="68" y="371" font-family="Arial" font-size="11" font-weight="700" fill="#28465b">Check in</text><text x="68" y="387" font-family="Arial" font-size="10" fill="#74899a">09:12 AM</text>
+    <rect x="28" y="412" width="229" height="52" rx="14" fill="#fff" stroke="#d9e4ea"/><circle cx="50" cy="438" r="8" fill="#a7b7c4"/><text x="68" y="435" font-family="Arial" font-size="11" font-weight="700" fill="#28465b">Check out</text><text x="68" y="451" font-family="Arial" font-size="10" fill="#74899a">Not recorded yet</text>
+  </g>
+
+  <!-- Phone 3 -->
+  <g transform="translate(710 150)" filter="url(#shadow)">
+    <rect width="285" height="500" rx="42" fill="#10283c"/><rect x="10" y="10" width="265" height="480" rx="34" fill="#f8fbfe"/><rect x="100" y="17" width="86" height="18" rx="9" fill="#10283c"/>
+    <text x="32" y="76" font-family="Arial" font-size="22" font-weight="700" fill="#10283c">Leave</text>
+    <rect x="28" y="108" width="229" height="72" rx="18" fill="#eef8f4"/><text x="46" y="137" font-family="Arial" font-size="11" fill="#678071">Available balance</text><text x="46" y="163" font-family="Arial" font-size="24" font-weight="700" fill="#0d7f61">12.5 days</text>
+    <text x="28" y="218" font-family="Arial" font-size="13" font-weight="700" fill="#10283c">Recent requests</text>
+    <g font-family="Arial"><rect x="28" y="236" width="229" height="64" rx="14" fill="#fff" stroke="#d9e4ea"/><text x="44" y="261" font-size="11" font-weight="700" fill="#28465b">Casual Leave</text><text x="44" y="280" font-size="10" fill="#74899a">18 Oct • 1 day</text><rect x="184" y="252" width="56" height="24" rx="12" fill="#e6f7ef"/><text x="212" y="268" text-anchor="middle" font-size="9" font-weight="700" fill="#13805e">Approved</text>
+    <rect x="28" y="312" width="229" height="64" rx="14" fill="#fff" stroke="#d9e4ea"/><text x="44" y="337" font-size="11" font-weight="700" fill="#28465b">Earned Leave</text><text x="44" y="356" font-size="10" fill="#74899a">24–25 Oct • 2 days</text><rect x="184" y="328" width="56" height="24" rx="12" fill="#fff3dd"/><text x="212" y="344" text-anchor="middle" font-size="9" font-weight="700" fill="#a86a0e">Pending</text></g>
+    <rect x="28" y="408" width="229" height="52" rx="16" fill="url(#hero)"/><text x="142" y="440" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#fff">+ Apply Leave</text>
+  </g>
+
+  <!-- Phone 4 -->
+  <g transform="translate(1035 150)" filter="url(#shadow)">
+    <rect width="285" height="500" rx="42" fill="#10283c"/><rect x="10" y="10" width="265" height="480" rx="34" fill="#f8fbfe"/><rect x="100" y="17" width="86" height="18" rx="9" fill="#10283c"/>
+    <text x="32" y="76" font-family="Arial" font-size="22" font-weight="700" fill="#10283c">Company Updates</text>
+    <g font-family="Arial">
+      <rect x="28" y="108" width="229" height="88" rx="16" fill="#fff" stroke="#d9e4ea"/><circle cx="50" cy="134" r="10" fill="#2563eb"/><text x="70" y="134" font-size="11" font-weight="700" fill="#28465b">HR Announcement</text><text x="44" y="158" font-size="10" fill="#74899a">Holiday calendar updated for the</text><text x="44" y="174" font-size="10" fill="#74899a">upcoming month.</text>
+      <rect x="28" y="210" width="229" height="88" rx="16" fill="#fff" stroke="#d9e4ea"/><circle cx="50" cy="236" r="10" fill="#0ea57c"/><text x="70" y="236" font-size="11" font-weight="700" fill="#28465b">Team Notice</text><text x="44" y="260" font-size="10" fill="#74899a">Monthly town hall scheduled for</text><text x="44" y="276" font-size="10" fill="#74899a">Friday at 4:00 PM.</text>
+      <rect x="28" y="312" width="229" height="88" rx="16" fill="#fff" stroke="#d9e4ea"/><circle cx="50" cy="338" r="10" fill="#7c55dc"/><text x="70" y="338" font-size="11" font-weight="700" fill="#28465b">Policy Update</text><text x="44" y="362" font-size="10" fill="#74899a">Revised leave workflow is now</text><text x="44" y="378" font-size="10" fill="#74899a">available in the mobile app.</text>
+    </g>
+    <rect x="28" y="424" width="229" height="38" rx="12" fill="#eef3f7"/><text x="142" y="448" text-anchor="middle" font-family="Arial" font-size="10" font-weight="700" fill="#547084">View all notifications</text>
+  </g>
+</svg>

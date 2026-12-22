@@ -1,0 +1,25 @@
+# Example nginx site in front of the Python app (TLS lines omitted; use certbot or your provider's certificates).
+# Put the limit_req_zone line in the http { } block of nginx.conf.
+
+limit_req_zone $binary_remote_addr zone=erp_api:10m rate=30r/m;
+
+server {
+    listen 80;
+    server_name example.com;
+
+    client_max_body_size 64k;   # the API never needs more than this
+
+    location /api/ {
+        limit_req zone=erp_api burst=20 nodelay;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

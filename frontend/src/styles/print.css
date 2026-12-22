@@ -1,0 +1,93 @@
+/* Printing. "Save as PDF" copies one report into #print-root (see src/lib/print.js);
+   everything else is hidden so the PDF holds only that report. */
+
+#print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm 14mm 14mm;
+  }
+
+  html {
+    font-size: 12px;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .site-nav,
+  .chat-launcher,
+  .chat-panel,
+  .skip-link {
+    display: none !important;
+  }
+
+  body.is-printing > *:not(#print-root) {
+    display: none !important;
+  }
+
+  body.is-printing #print-root {
+    display: block;
+  }
+
+  /* Brand line at the top of every saved report */
+  #print-root::before {
+    content: 'ERP AI';
+    display: block;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #2a48c8;
+    color: #2a48c8;
+    font-size: 1.1rem;
+    font-weight: 760;
+  }
+
+  #print-root *,
+  #print-root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Block flow (not grid) splits across pages more predictably. */
+  #print-root .report {
+    display: block;
+  }
+
+  #print-root .report > * + * {
+    margin-top: 12px;
+  }
+
+  #print-root .report__head {
+    padding-bottom: 12px;
+  }
+
+  #print-root .meters {
+    gap: 8px;
+  }
+
+  #print-root .report__block h4 {
+    margin-bottom: 8px;
+  }
+
+  #print-root .report__block,
+  #print-root .report__next,
+  #print-root .meters li,
+  #print-root .priorities li,
+  #print-root .roadmap li {
+    break-inside: avoid;
+  }
+
+  #print-root .score,
+  #print-root .meter,
+  #print-root .meter i,
+  #print-root .badge,
+  #print-root .roadmap li,
+  #print-root .report__next,
+  #print-root .bullets li::before {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,38 @@
+ERP AI website (React + Python FastAPI + PostgreSQL)
+
+You need: Python 3.10 or newer. For the live website also PostgreSQL (on this computer or in the cloud).
+
+1. Open a terminal in this folder and run:   bash start.sh
+   The first run creates a file called .env and stops.
+2. Open .env and fill in:
+     DB_ENGINE=sqlite     to run on this computer without installing PostgreSQL, or keep postgresql and set:
+     DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD    your PostgreSQL details
+     ADMIN_USERNAME, ADMIN_PASSWORD                     your admin panel login (password: 10+ characters)
+3. Run again:   bash start.sh
+   The database and all tables are created for you.
+
+Website:      http://127.0.0.1:3000
+Admin panel:  http://127.0.0.1:3000/admin
+
+With SQLite the data is in data/erp_ai.sqlite3. DB Browser for SQLite, DBeaver and TablePlus can open it.
+To move it to PostgreSQL later: set DB_ENGINE=postgresql and the DB_ values, then run
+   python manage.py create-db
+   python manage.py import-sqlite
+
+To see PostgreSQL tables in pgAdmin, DBeaver or TablePlus, use the same DB_ values as in .env.
+
+Windows:
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   copy .env.example .env        (then fill it in)
+   python manage.py create-db
+   python app.py
+
+Change wording:      frontend/src/content.js
+Change colours/type: frontend/src/styles/tokens.css
+Sophia's picture:    frontend/public/assets/sophia.webp
+After changing the frontend (needs Node.js 20+):
+   cd frontend && npm install && npm run build
+
+More help: README.md
