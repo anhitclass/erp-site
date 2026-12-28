@@ -42,7 +42,12 @@ function Xerp() {
           </ul>
           <div className="dash__main">
             <ul className="dash__kpis">
-              {[['Total orders', 24], ['In production', 18], ['Completed', 15], ['Pending', 6]].map(([label, value]) => (
+              {[
+                ['Total orders', 24],
+                ['In production', 18],
+                ['Completed', 15],
+                ['Pending', 6],
+              ].map(([label, value]) => (
                 <li key={label}>
                   <b>{value}</b>
                   {label}
@@ -59,7 +64,11 @@ function Xerp() {
               ))}
             </div>
             <ul className="dash__rows">
-              {[['BLD-001', 'Line A', 'Passed', 'ok'], ['BLD-002', 'Line A', 'Alter', 'wait'], ['BLD-003', 'Line C', 'Passed', 'ok']].map(([code, line, state, tone]) => (
+              {[
+                ['BLD-001', 'Line A', 'Passed', 'ok'],
+                ['BLD-002', 'Line A', 'Alter', 'wait'],
+                ['BLD-003', 'Line C', 'Passed', 'ok'],
+              ].map(([code, line, state, tone]) => (
                 <li key={code}>
                   <b>{code}</b>
                   <span>{line}</span>
@@ -76,7 +85,12 @@ function Xerp() {
           <QrCodeIcon size={62} weight="light" />
         </div>
         <dl className="phone__facts">
-          {[['Bundle', 'BLD-001'], ['Size', 'M'], ['Quantity', '50'], ['Line', 'Line A']].map(([k, v]) => (
+          {[
+            ['Bundle', 'BLD-001'],
+            ['Size', 'M'],
+            ['Quantity', '50'],
+            ['Line', 'Line A'],
+          ].map(([k, v]) => (
             <div key={k}>
               <dt>{k}</dt>
               <dd>{v}</dd>
@@ -109,12 +123,28 @@ function Xerp() {
 }
 
 const PLAN = [
-  [[0, 9, 'Pyjama set', '14,500', 'a'], [9.2, 2.8, 'Open slot', '', 'free']],
+  [
+    [0, 9, 'Pyjama set', '14,500', 'a'],
+    [9.2, 2.8, 'Open slot', '', 'free'],
+  ],
   [[0, 12, 'Check flannel shirt', '24,554', 'b']],
-  [[0, 3, 'Kaftan', '', 'd'], [3.2, 3.8, 'Tunic', '1,255', 'c'], [7.2, 4.8, 'Oxford shirt', '15,000', 'a']],
-  [[0, 5.4, 'Pyjama set', '9,000', 'a'], [5.6, 6.4, 'Oxford shirt', '15,000', 'e']],
-  [[0, 7.2, 'Check flannel shirt', '9,600', 'b'], [7.4, 4.6, 'Oxford shirt', '10,000', 'e']],
-  [[0, 4, 'Open slot', '', 'free'], [4.2, 7.8, 'Pyjama set', '18,404', 'a']],
+  [
+    [0, 3, 'Kaftan', '', 'd'],
+    [3.2, 3.8, 'Tunic', '1,255', 'c'],
+    [7.2, 4.8, 'Oxford shirt', '15,000', 'a'],
+  ],
+  [
+    [0, 5.4, 'Pyjama set', '9,000', 'a'],
+    [5.6, 6.4, 'Oxford shirt', '15,000', 'e'],
+  ],
+  [
+    [0, 7.2, 'Check flannel shirt', '9,600', 'b'],
+    [7.4, 4.6, 'Oxford shirt', '10,000', 'e'],
+  ],
+  [
+    [0, 4, 'Open slot', '', 'free'],
+    [4.2, 7.8, 'Pyjama set', '18,404', 'a'],
+  ],
 ];
 
 function Planning() {
@@ -122,7 +152,11 @@ function Planning() {
     <Browser title="Line planner">
       <div className="planner">
         <ul className="planner__stats">
-          {[['84', 'orders'], ['53%', 'utilisation'], ['97%', 'on time']].map(([value, label]) => (
+          {[
+            ['84', 'orders'],
+            ['53%', 'utilisation'],
+            ['97%', 'on time'],
+          ].map(([value, label]) => (
             <li key={label}>
               <b>{value}</b> {label}
             </li>
@@ -211,7 +245,11 @@ function Attendance() {
       <Phone>
         <p className="phone__title">Updates</p>
         <ul className="phone__news">
-          {[['HR announcement', 'Holiday calendar updated for next month.'], ['Team notice', 'Town hall on Friday at 4:00 PM.'], ['Policy update', 'Leave requests now go through the app.']].map(([title, text]) => (
+          {[
+            ['HR announcement', 'Holiday calendar updated for next month.'],
+            ['Team notice', 'Town hall on Friday at 4:00 PM.'],
+            ['Policy update', 'Leave requests now go through the app.'],
+          ].map(([title, text]) => (
             <li key={title}>
               <b>{title}</b>
               {text}

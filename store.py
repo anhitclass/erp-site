@@ -73,6 +73,26 @@ def save_contact(database, p):
     return row["id"]
 
 
+def save_demo(database, p):
+    with database.connect() as db:
+        lead_id = insert_lead(db, "demo", p)
+        db.execute(
+            "INSERT INTO demo_requests (lead_id, tools, headache) VALUES (%s, %s, %s)",
+            (lead_id, [clean(tool, 100) for tool in p.get("tools") or []], clean(p.get("headache"))),
+        )
+    return lead_id
+
+
+def save_partnership(database, p):
+    with database.connect() as db:
+        lead_id = insert_lead(db, "partnership", p)
+        db.execute(
+            "INSERT INTO partnership_requests (lead_id, audience, idea) VALUES (%s, %s, %s)",
+            (lead_id, clean(p.get("audience")), clean(p.get("idea"))),
+        )
+    return lead_id
+
+
 def save_popup(database, p):
     """A visitor who signs up twice with the same email or phone updates the first entry."""
     email, phone, interest = clean(p.get("email")), clean(p.get("phone")), clean(p.get("interest"), 200)
@@ -180,6 +200,18 @@ LISTS = {
         "search": ("company", "name", "email", "phone", "industry", "problem"),
         "filters": ("status", "industry"),
     },
+    "demos": {
+        "sql": f"""SELECT d.id, d.lead_id, {LEAD}, d.tools, d.headache, l.source, d.created_at
+                   FROM demo_requests d JOIN leads l ON l.id = d.lead_id""",
+        "search": ("company", "name", "email", "phone", "industry", "headache"),
+        "filters": ("status", "industry"),
+    },
+    "partnerships": {
+        "sql": f"""SELECT p.id, p.lead_id, {LEAD}, p.audience, p.idea, l.source, p.created_at
+                   FROM partnership_requests p JOIN leads l ON l.id = p.lead_id""",
+        "search": ("name", "email", "audience", "idea"),
+        "filters": ("status",),
+    },
     "contacts": {
         "sql": f"""SELECT c.id, c.lead_id, {LEAD}, c.message, l.source, c.created_at
                    FROM contact_requests c JOIN leads l ON l.id = c.lead_id""",
@@ -240,7 +272,8 @@ def lead_detail(db, lead_id):
     if not lead:
         return None
     detail = {"lead": lead}
-    for key, table in (("audit", "erp_audits"), ("blueprint", "erp_blueprints"), ("contact", "contact_requests"), ("signup", "popup_signups")):
+    for key, table in (("audit", "erp_audits"), ("blueprint", "erp_blueprints"), ("contact", "contact_requests"),
+                       ("signup", "popup_signups"), ("demo", "demo_requests"), ("partnership", "partnership_requests")):
         detail[key] = db.execute(f"SELECT * FROM {table} WHERE lead_id = %s", (lead_id,)).fetchone()
     session = db.execute("SELECT session_id FROM chat_sessions WHERE lead_id = %s", (lead_id,)).fetchone()
     detail["chat"] = chat_detail(db, session["session_id"]) if session else None
@@ -299,6 +332,7 @@ def overview(db, zone):
 # Tables that can be browsed in the panel. Password hashes and session tokens are never included.
 TABLES = {
     "leads": "*", "erp_audits": "*", "erp_blueprints": "*", "contact_requests": "*", "popup_signups": "*",
+    "demo_requests": "*", "partnership_requests": "*",
     "chat_sessions": "*", "chat_messages": "*", "website_events": "*", "site_settings": "*", "admin_activity": "*",
     "admin_users": "id, username, created_at, last_login_at",
 }

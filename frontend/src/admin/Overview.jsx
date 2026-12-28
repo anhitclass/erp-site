@@ -70,7 +70,12 @@ export default function Overview({ go, openLead }) {
   const change = totals.week - totals.previous_week;
   const tiles = [
     ['All leads', totals.leads, `${totals.new} not contacted yet`, () => go('leads')],
-    ['This week', totals.week, change === 0 ? 'Same as the week before' : `${Math.abs(change)} ${change > 0 ? 'more' : 'fewer'} than the week before`, () => go('leads')],
+    [
+      'This week',
+      totals.week,
+      change === 0 ? 'Same as the week before' : `${Math.abs(change)} ${change > 0 ? 'more' : 'fewer'} than the week before`,
+      () => go('leads'),
+    ],
     ['Sophia chats', chats.total, `${chats.completed} finished with contact details`, () => go('chats')],
     ['Average audit score', audits.average ?? 'None', `${audits.total} ${audits.total === 1 ? 'audit' : 'audits'} completed`, () => go('audits')],
   ];

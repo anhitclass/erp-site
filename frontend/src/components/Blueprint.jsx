@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { CircleNotchIcon as LoaderCircle, ChatCircleDotsIcon as MessageCircle, PrinterIcon as Printer, ArrowCounterClockwiseIcon as RotateCcw } from '@phosphor-icons/react';
-import { blueprint } from '../content.js';
+import {
+  CircleNotchIcon as LoaderCircle,
+  ChatCircleDotsIcon as MessageCircle,
+  PrinterIcon as Printer,
+  ArrowCounterClockwiseIcon as RotateCcw,
+} from '@phosphor-icons/react';
+import { blueprint } from '../content.jsx';
 import { isEmail, postJSON, utmSource } from '../lib/api.js';
 import { prefersReducedMotion } from '../lib/motion.js';
 import { printElement } from '../lib/print.js';
-import { useSite } from '../lib/site.jsx';
+import { openSophia } from '../site/sophia.js';
 import { ChoiceGroup, Consent, FormError, SelectField, StepHeader, TextArea, TextField } from './form.jsx';
 import ToolIntro from './ToolIntro.jsx';
 
@@ -192,16 +197,14 @@ function BlueprintReport({ data, company, requirementType, timeline, onRestart, 
           <p>{data.nextAction}</p>
         </section>
       )}
-      <p className="report__disclaimer">
-        Indicative planning blueprint only. Final scope, timeline and commercial estimate need a detailed process discovery.
-      </p>
+      <p className="report__disclaimer">Indicative planning blueprint only. Final scope, timeline and commercial estimate need a detailed process discovery.</p>
 
       <div className="report__actions" data-no-print>
-        <button type="button" className="btn btn--primary" onClick={() => printElement(reportRef.current, `ERP blueprint for ${company}`)}>
+        <button type="button" className="btn dark" onClick={() => printElement(reportRef.current, `ERP blueprint for ${company}`)}>
           <Printer weight="duotone" size={17} aria-hidden="true" />
           Save as PDF
         </button>
-        <button type="button" className="btn btn--secondary" onClick={onDiscuss}>
+        <button type="button" className="btn" onClick={onDiscuss}>
           <MessageCircle weight="duotone" size={17} aria-hidden="true" />
           Discuss with Sophia
         </button>
@@ -215,7 +218,6 @@ function BlueprintReport({ data, company, requirementType, timeline, onRestart, 
 }
 
 export default function Blueprint() {
-  const { openChat, blueprintPreset } = useSite();
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(INITIAL);
   const [error, setError] = useState(null);
@@ -231,11 +233,6 @@ export default function Blueprint() {
     email: useRef(null),
     consent: useRef(null),
   };
-
-  // "Start a blueprint" in the Industries section pre-selects the industry here.
-  useEffect(() => {
-    if (blueprintPreset?.industry) setForm((current) => ({ ...current, industry: blueprintPreset.industry }));
-  }, [blueprintPreset]);
 
   useEffect(() => {
     if (!focusTitle.current) return;
@@ -312,20 +309,13 @@ export default function Blueprint() {
   function discuss() {
     const company = form.company.trim() || 'my company';
     const intent = form.requirementType === 'Improve existing ERP' ? 'want to improve our existing ERP' : 'need a new ERP';
-    openChat(`I created an ERP blueprint for ${company}. We ${intent} and would like to discuss the scope.`);
+    openSophia(`I created an ERP blueprint for ${company}. We ${intent} and would like to discuss the scope.`);
   }
 
   function renderStep() {
     switch (step) {
       case 1:
-        return (
-          <ChoiceGroup
-            label={STEPS[0].title}
-            options={OPTIONS.requirementType}
-            value={form.requirementType}
-            onChange={update('requirementType')}
-          />
-        );
+        return <ChoiceGroup label={STEPS[0].title} options={OPTIONS.requirementType} value={form.requirementType} onChange={update('requirementType')} />;
       case 2:
         return (
           <div className="field-grid">
@@ -419,15 +409,7 @@ export default function Blueprint() {
                 maxLength={254}
                 required
               />
-              <TextField
-                label="Phone or WhatsApp"
-                type="tel"
-                optional
-                value={form.phone}
-                onChange={update('phone')}
-                autoComplete="tel"
-                maxLength={40}
-              />
+              <TextField label="Phone or WhatsApp" type="tel" optional value={form.phone} onChange={update('phone')} autoComplete="tel" maxLength={40} />
             </div>
             <Consent checked={form.consent} onChange={update('consent')} inputRef={fieldRefs.consent} invalid={error?.field === 'consent'}>
               I agree to receive this ERP blueprint and relevant follow-up about my requirement.
@@ -440,38 +422,47 @@ export default function Blueprint() {
   }
 
   return (
-    <section className="section tool-section" id="blueprint" aria-labelledby="blueprint-title">
-      <div className="container tool-layout">
-        <ToolIntro id="blueprint-title" title={blueprint.title} intro={blueprint.intro} includes={blueprint.includes} offer={blueprint.offer} />
+    <section className="sec" id="blueprint" aria-labelledby="blueprint-title">
+      <div className="wrap ui">
+        <div className="tool-layout">
+          <ToolIntro
+            id="blueprint-title"
+            eyebrow={blueprint.eyebrow}
+            title={blueprint.title}
+            intro={blueprint.intro}
+            includes={blueprint.includes}
+            offer={blueprint.offer}
+          />
 
-        <div className="tool" ref={panelRef}>
-          {report ? (
-            <BlueprintReport
-              data={report}
-              company={form.company.trim() || 'Your business'}
-              requirementType={form.requirementType}
-              timeline={form.timeline}
-              onRestart={restart}
-              onDiscuss={discuss}
-            />
-          ) : (
-            <form className="wizard" onSubmit={onSubmit} noValidate aria-label="ERP blueprint builder">
-              <StepHeader step={step} total={TOTAL} title={STEPS[step - 1].title} help={STEPS[step - 1].help} />
-              <div className="wizard__body" key={step}>
-                {renderStep()}
-              </div>
-              <FormError>{error?.message}</FormError>
-              <div className="wizard__nav">
-                <button type="button" className="btn btn--ghost" onClick={() => goTo(step - 1)} disabled={step === 1 || submitting}>
-                  Back
-                </button>
-                <button type="submit" className="btn btn--primary" disabled={submitting}>
-                  {submitting && <LoaderCircle weight="bold" className="spin" size={18} aria-hidden="true" />}
-                  {step < TOTAL ? 'Continue' : submitting ? 'Building your blueprint' : 'Build my ERP blueprint'}
-                </button>
-              </div>
-            </form>
-          )}
+          <div className="tool" ref={panelRef}>
+            {report ? (
+              <BlueprintReport
+                data={report}
+                company={form.company.trim() || 'Your business'}
+                requirementType={form.requirementType}
+                timeline={form.timeline}
+                onRestart={restart}
+                onDiscuss={discuss}
+              />
+            ) : (
+              <form className="wizard" onSubmit={onSubmit} noValidate aria-label="ERP blueprint builder">
+                <StepHeader step={step} total={TOTAL} title={STEPS[step - 1].title} help={STEPS[step - 1].help} />
+                <div className="wizard__body" key={step}>
+                  {renderStep()}
+                </div>
+                <FormError>{error?.message}</FormError>
+                <div className="wizard__nav">
+                  <button type="button" className="btn" onClick={() => goTo(step - 1)} disabled={step === 1 || submitting}>
+                    Back
+                  </button>
+                  <button type="submit" className="btn dark" disabled={submitting}>
+                    {submitting && <LoaderCircle weight="bold" className="spin" size={18} aria-hidden="true" />}
+                    {step < TOTAL ? 'Continue' : submitting ? 'Building your blueprint' : 'Build my ERP blueprint'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>

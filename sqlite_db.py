@@ -18,7 +18,7 @@ from psycopg.types.json import Jsonb
 
 ROOT = Path(__file__).resolve().parent
 NOW = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now'{})"
-JSON_COLUMNS = {"problems", "modules", "platforms", "report", "payload", "value"}
+JSON_COLUMNS = {"problems", "modules", "platforms", "tools", "report", "payload", "value"}
 BOOLEAN_COLUMNS = {"completed", "consent"}
 
 
@@ -96,6 +96,35 @@ class Connection:
             raise
 
 
+def upgrade_lead_types(raw):
+    """Databases created before version 7 only allow the older lead types. SQLite cannot change a CHECK rule,
+    so the leads table is copied into a new one. Every row, id and link is kept."""
+    old = "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'leads'"
+    if "partnership" in raw.execute(old).fetchone()[0]:
+        return
+    raw.execute("PRAGMA foreign_keys = OFF")  # otherwise dropping the old table would delete the linked answers
+    raw.execute("BEGIN IMMEDIATE")
+    try:
+        if "partnership" not in raw.execute(old).fetchone()[0]:  # another process may have just done it
+            schema = translate_schema((ROOT / "schema.sql").read_text(encoding="utf-8"))
+            table = re.search(r"CREATE TABLE IF NOT EXISTS leads \(.*?\n\);", schema, re.S)[0]
+            last_id = raw.execute("SELECT seq FROM sqlite_sequence WHERE name = 'leads'").fetchone()
+            columns = ", ".join(row[1] for row in raw.execute("PRAGMA table_info(leads)"))
+            raw.execute(table.replace("IF NOT EXISTS leads", "leads_new"))
+            raw.execute(f"INSERT INTO leads_new ({columns}) SELECT {columns} FROM leads")
+            raw.execute("DROP TABLE leads")
+            raw.execute("ALTER TABLE leads_new RENAME TO leads")
+            if last_id:  # ids of deleted leads are not used again
+                raw.execute("DELETE FROM sqlite_sequence WHERE name = 'leads'")
+                raw.execute("INSERT INTO sqlite_sequence (name, seq) VALUES ('leads', ?)", last_id)
+            for index in re.findall(r"CREATE INDEX IF NOT EXISTS \w+ ON leads .*?;", schema):
+                raw.execute(index)
+        raw.execute("COMMIT")
+    except BaseException:
+        raw.execute("ROLLBACK")
+        raise
+
+
 class SQLiteDatabase:
     name = "sqlite"
     problem = ""
@@ -118,6 +147,7 @@ class SQLiteDatabase:
                 try:
                     raw.execute("PRAGMA journal_mode = WAL")
                     raw.executescript(translate_schema((ROOT / "schema.sql").read_text(encoding="utf-8")))
+                    upgrade_lead_types(raw)
                 finally:
                     raw.close()
                 self.ready = True

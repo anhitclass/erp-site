@@ -18,13 +18,6 @@
     background: #fff;
   }
 
-  .site-nav,
-  .chat-launcher,
-  .chat-panel,
-  .skip-link {
-    display: none !important;
-  }
-
   body.is-printing > *:not(#print-root) {
     display: none !important;
   }
@@ -39,8 +32,8 @@
     display: block;
     margin-bottom: 14px;
     padding-bottom: 8px;
-    border-bottom: 2px solid #2a48c8;
-    color: #2a48c8;
+    border-bottom: 2px solid #5b21b6;
+    color: #5b21b6;
     font-size: 1.1rem;
     font-weight: 760;
   }

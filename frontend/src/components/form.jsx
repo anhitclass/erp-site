@@ -1,5 +1,32 @@
 import { useId } from 'react';
-import { CheckIcon as Check, WarningCircleIcon as CircleAlert, ArrowsClockwiseIcon, BriefcaseIcon, CalendarCheckIcon, ChartBarIcon, DeviceMobileIcon, FactoryIcon, FileXlsIcon, FlowArrowIcon, GraduationCapIcon, HammerIcon, MonitorIcon, NewspaperIcon, PackageIcon, PlugsIcon, ReceiptIcon, ShieldCheckIcon, ShoppingCartIcon, SparkleIcon, StampIcon, TShirtIcon, TruckIcon, UsersThreeIcon, WarehouseIcon, WrenchIcon } from '@phosphor-icons/react';
+import {
+  CheckIcon as Check,
+  WarningCircleIcon as CircleAlert,
+  ArrowsClockwiseIcon,
+  BriefcaseIcon,
+  CalendarCheckIcon,
+  ChartBarIcon,
+  DeviceMobileIcon,
+  FactoryIcon,
+  FileXlsIcon,
+  FlowArrowIcon,
+  GraduationCapIcon,
+  HammerIcon,
+  MonitorIcon,
+  NewspaperIcon,
+  PackageIcon,
+  PlugsIcon,
+  ReceiptIcon,
+  ShieldCheckIcon,
+  ShoppingCartIcon,
+  SparkleIcon,
+  StampIcon,
+  TShirtIcon,
+  TruckIcon,
+  UsersThreeIcon,
+  WarehouseIcon,
+  WrenchIcon,
+} from '@phosphor-icons/react';
 
 // Icons for choice tiles, keyed by option value. Options without an entry simply show no icon.
 const CHOICE_ICONS = {
@@ -81,17 +108,7 @@ export function ChoiceGroup({ label, options, value, onChange, multiple = false,
   );
 }
 
-export function TextField({
-  label,
-  value,
-  onChange,
-  type = 'text',
-  required = false,
-  optional = false,
-  invalid = false,
-  inputRef,
-  ...rest
-}) {
+export function TextField({ label, value, onChange, type = 'text', required = false, optional = false, invalid = false, inputRef, ...rest }) {
   const id = useId();
   return (
     <div className="field">
@@ -135,14 +152,7 @@ export function SelectField({ label, value, onChange, options, invalid = false, 
       <label className="field__label" htmlFor={id}>
         {label}
       </label>
-      <select
-        id={id}
-        ref={inputRef}
-        className="select"
-        value={value}
-        aria-invalid={invalid || undefined}
-        onChange={(event) => onChange(event.target.value)}
-      >
+      <select id={id} ref={inputRef} className="select" value={value} aria-invalid={invalid || undefined} onChange={(event) => onChange(event.target.value)}>
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((option) => {
           const item = typeof option === 'string' ? { value: option, label: option } : option;
@@ -160,13 +170,7 @@ export function SelectField({ label, value, onChange, options, invalid = false, 
 export function Consent({ checked, onChange, invalid = false, inputRef, children }) {
   return (
     <label className={`consent${invalid ? ' is-invalid' : ''}`}>
-      <input
-        ref={inputRef}
-        type="checkbox"
-        checked={checked}
-        aria-invalid={invalid || undefined}
-        onChange={(event) => onChange(event.target.checked)}
-      />
+      <input ref={inputRef} type="checkbox" checked={checked} aria-invalid={invalid || undefined} onChange={(event) => onChange(event.target.checked)} />
       <span>{children}</span>
     </label>
   );

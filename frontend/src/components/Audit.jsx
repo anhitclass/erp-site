@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { CheckIcon as Check, WarningCircleIcon as CircleAlert, CircleNotchIcon as LoaderCircle, ChatCircleDotsIcon as MessageCircle, PrinterIcon as Printer, ArrowCounterClockwiseIcon as RotateCcw } from '@phosphor-icons/react';
-import { audit } from '../content.js';
+import {
+  CheckIcon as Check,
+  WarningCircleIcon as CircleAlert,
+  CircleNotchIcon as LoaderCircle,
+  ChatCircleDotsIcon as MessageCircle,
+  PrinterIcon as Printer,
+  ArrowCounterClockwiseIcon as RotateCcw,
+} from '@phosphor-icons/react';
+import { audit } from '../content.jsx';
 import { isEmail, postJSON, utmSource } from '../lib/api.js';
 import { prefersReducedMotion } from '../lib/motion.js';
 import { printElement } from '../lib/print.js';
-import { useSite } from '../lib/site.jsx';
+import { openSophia } from '../site/sophia.js';
 import { ChoiceGroup, Consent, FormError, SelectField, StepHeader, TextField } from './form.jsx';
 import ToolIntro from './ToolIntro.jsx';
 
@@ -251,15 +258,11 @@ function AuditReport({ data, company, onRestart, onDiscuss }) {
       {data.disclaimer && <p className="report__disclaimer">{data.disclaimer}</p>}
 
       <div className="report__actions" data-no-print>
-        <button
-          type="button"
-          className="btn btn--primary"
-          onClick={() => printElement(reportRef.current, `ERP readiness report for ${company}`)}
-        >
+        <button type="button" className="btn dark" onClick={() => printElement(reportRef.current, `ERP readiness report for ${company}`)}>
           <Printer weight="duotone" size={17} aria-hidden="true" />
           Save as PDF
         </button>
-        <button type="button" className="btn btn--secondary" onClick={onDiscuss}>
+        <button type="button" className="btn" onClick={onDiscuss}>
           <MessageCircle weight="duotone" size={17} aria-hidden="true" />
           Discuss with Sophia
         </button>
@@ -273,7 +276,6 @@ function AuditReport({ data, company, onRestart, onDiscuss }) {
 }
 
 export default function Audit() {
-  const { openChat } = useSite();
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(INITIAL);
   const [error, setError] = useState(null);
@@ -356,7 +358,7 @@ export default function Audit() {
 
   function discuss() {
     const company = form.company.trim() || 'my company';
-    openChat(`I completed the ERP readiness audit for ${company} and would like to discuss the recommended roadmap.`);
+    openSophia(`I completed the ERP readiness audit for ${company} and would like to discuss the recommended roadmap.`);
   }
 
   function renderStep() {
@@ -366,21 +368,12 @@ export default function Audit() {
       case 2:
         return <ChoiceGroup label={STEPS[1].title} options={OPTIONS.currentSystem} value={form.currentSystem} onChange={update('currentSystem')} />;
       case 3:
-        return (
-          <ChoiceGroup label={STEPS[2].title} options={OPTIONS.problems} value={form.problems} onChange={update('problems')} multiple columns={2} />
-        );
+        return <ChoiceGroup label={STEPS[2].title} options={OPTIONS.problems} value={form.problems} onChange={update('problems')} multiple columns={2} />;
       case 4:
-        return (
-          <ChoiceGroup label={STEPS[3].title} options={OPTIONS.dataAvailability} value={form.dataAvailability} onChange={update('dataAvailability')} />
-        );
+        return <ChoiceGroup label={STEPS[3].title} options={OPTIONS.dataAvailability} value={form.dataAvailability} onChange={update('dataAvailability')} />;
       case 5:
         return (
-          <ChoiceGroup
-            label={STEPS[4].title}
-            options={OPTIONS.workflowDependency}
-            value={form.workflowDependency}
-            onChange={update('workflowDependency')}
-          />
+          <ChoiceGroup label={STEPS[4].title} options={OPTIONS.workflowDependency} value={form.workflowDependency} onChange={update('workflowDependency')} />
         );
       case 6:
         return (
@@ -442,21 +435,8 @@ export default function Audit() {
               maxLength={254}
               required
             />
-            <TextField
-              label="Phone or WhatsApp"
-              type="tel"
-              optional
-              value={form.phone}
-              onChange={update('phone')}
-              autoComplete="tel"
-              maxLength={40}
-            />
-            <Consent
-              checked={form.consent}
-              onChange={update('consent')}
-              inputRef={fieldRefs.consent}
-              invalid={error?.field === 'consent'}
-            >
+            <TextField label="Phone or WhatsApp" type="tel" optional value={form.phone} onChange={update('phone')} autoComplete="tel" maxLength={40} />
+            <Consent checked={form.consent} onChange={update('consent')} inputRef={fieldRefs.consent} invalid={error?.field === 'consent'}>
               I agree to receive my audit and relevant follow-up about ERP automation.
             </Consent>
           </div>
@@ -467,31 +447,33 @@ export default function Audit() {
   }
 
   return (
-    <section className="section section--floor tool-section" id="audit" aria-labelledby="audit-title">
-      <div className="container tool-layout">
-        <ToolIntro id="audit-title" title={audit.title} intro={audit.intro} includes={audit.includes} offer={audit.offer} />
+    <section className="sec" id="audit" aria-labelledby="audit-title">
+      <div className="wrap ui">
+        <div className="tool-layout">
+          <ToolIntro id="audit-title" eyebrow={audit.eyebrow} title={audit.title} intro={audit.intro} includes={audit.includes} offer={audit.offer} />
 
-        <div className="tool" ref={panelRef}>
-          {report ? (
-            <AuditReport data={report} company={form.company.trim() || 'Your business'} onRestart={restart} onDiscuss={discuss} />
-          ) : (
-            <form className="wizard" onSubmit={onSubmit} noValidate aria-label="ERP readiness audit">
-              <StepHeader step={step} total={TOTAL} title={STEPS[step - 1].title} help={STEPS[step - 1].help} />
-              <div className="wizard__body" key={step}>
-                {renderStep()}
-              </div>
-              <FormError>{error?.message}</FormError>
-              <div className="wizard__nav">
-                <button type="button" className="btn btn--ghost" onClick={() => goTo(step - 1)} disabled={step === 1 || submitting}>
-                  Back
-                </button>
-                <button type="submit" className="btn btn--primary" disabled={submitting}>
-                  {submitting && <LoaderCircle weight="bold" className="spin" size={18} aria-hidden="true" />}
-                  {step < TOTAL ? 'Continue' : submitting ? 'Preparing your report' : 'Get my readiness report'}
-                </button>
-              </div>
-            </form>
-          )}
+          <div className="tool" ref={panelRef}>
+            {report ? (
+              <AuditReport data={report} company={form.company.trim() || 'Your business'} onRestart={restart} onDiscuss={discuss} />
+            ) : (
+              <form className="wizard" onSubmit={onSubmit} noValidate aria-label="ERP readiness audit">
+                <StepHeader step={step} total={TOTAL} title={STEPS[step - 1].title} help={STEPS[step - 1].help} />
+                <div className="wizard__body" key={step}>
+                  {renderStep()}
+                </div>
+                <FormError>{error?.message}</FormError>
+                <div className="wizard__nav">
+                  <button type="button" className="btn" onClick={() => goTo(step - 1)} disabled={step === 1 || submitting}>
+                    Back
+                  </button>
+                  <button type="submit" className="btn dark" disabled={submitting}>
+                    {submitting && <LoaderCircle weight="bold" className="spin" size={18} aria-hidden="true" />}
+                    {step < TOTAL ? 'Continue' : submitting ? 'Preparing your report' : 'Get my readiness report'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>

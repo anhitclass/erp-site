@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 76" role="img" aria-label="GST">
+  <!-- Recreated nominative wordmark (no clean official asset found). Not an official GST/GSTN logo. -->
+  <defs>
+    <linearGradient id="gst-swoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F26522"/>
+      <stop offset="0.55" stop-color="#F5A623"/>
+      <stop offset="1" stop-color="#138808"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 16 Q120 -8 226 16" fill="none" stroke="url(#gst-swoosh)" stroke-width="7" stroke-linecap="round"/>
+  <text x="120" y="58" text-anchor="middle" font-family="'Manrope Variable', Manrope, Inter, 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="6" fill="#0B3D91">GST</text>
+  <rect x="34" y="66" width="172" height="5" rx="2.5" fill="url(#gst-swoosh)"/>
+</svg>

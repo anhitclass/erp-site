@@ -1,30 +1,542 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content="React 19 + FastAPI" />
-    <meta name="theme-color" content="#101a4a" />
-    <title>ERP AI | Custom ERP, workflow automation and ERP planning</title>
-    <meta
-      name="description"
-      content="Custom web and mobile ERP for factories, garment units, warehouses, distributors and schools, with workflow automation, a free ERP blueprint and a readiness audit."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="ERP AI | Custom ERP and workflow automation" />
-    <meta
-      property="og:description"
-      content="Web and mobile ERP for production, inventory, quality and approvals, with automation that chases the follow-ups."
-    />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/assets/main-DJ5udmtR.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/form-CBz6_VJ_.js">
-    <link rel="stylesheet" crossorigin href="/assets/form-XyToY718.css">
-    <link rel="stylesheet" crossorigin href="/assets/main-CHUyXnWK.css">
-  </head>
-  <body>
-    <div id="root"></div>
-    <div id="print-root" aria-hidden="true"></div>
-    <noscript>This site needs JavaScript for its planning tools and forms. Please enable it and reload the page.</noscript>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#3B123F">
+<title>ERP AI | Custom ERP and AI automation, built around your workflow</title>
+<meta name="description" content="Custom ERP for garment units, factories, warehouses, distributors and schools. Orders, stock, production and money on one screen, with a free ERP blueprint and readiness audit.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ERP AI | Your operation, live.">
+<meta property="og:description" content="Custom ERP and AI automation for operations-heavy teams. India-first, built around your workflow.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script defer src="/assets/three.min.js"></script>
+  <script type="module" crossorigin src="/assets/main-a1aG3AyY.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/form-B3_AmtSz.js">
+  <link rel="stylesheet" crossorigin href="/assets/form-pmz7Udnt.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-Cif5jQeS.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="glass" aria-label="Main">
+  <a class="brand" href="#top"><span class="brandmark">✦</span>ERP AI</a>
+  <div class="navlinks glass" id="navlinks">
+    <div class="drop"><button aria-haspopup="true" aria-expanded="false">Industries <span class="chev">▾</span></button>
+      <div class="menu glass">
+        <a href="#industries" data-ind="0"><b>Garment / Factory</b><span>Style to shipment, line by line</span></a>
+        <a href="#industries" data-ind="1"><b>Warehouse</b><span>Stock, picking, dispatch</span></a>
+        <a href="#industries" data-ind="2"><b>Distributor</b><span>Orders, routes, collections</span></a>
+        <a href="#industries" data-ind="3"><b>School</b><span>Fees, attendance, transport</span></a>
+      </div></div>
+    <div class="drop"><button aria-haspopup="true" aria-expanded="false">Solutions <span class="chev">▾</span></button>
+      <div class="menu glass">
+        <a href="#services" data-svc="0"><b>Custom ERP</b><span>Built around your workflow</span></a>
+        <a href="#services" data-svc="1"><b>AI Automation</b><span>Typing, checking, chasing, done</span></a>
+        <a href="#sophia"><b>Sophia</b><span>Your on-site ERP assistant</span></a>
+        <a href="#services" data-svc="3"><b>Integrations</b><span>Works alongside your tools</span></a>
+        <a href="#blueprint"><b>ERP Blueprint</b><span>Your plan in two minutes, free</span></a>
+        <a href="#audit"><b>Readiness Audit</b><span>Score, risks and roadmap</span></a>
+      </div></div>
+    <a href="#live-systems">Live Systems</a><a href="#roi">ROI Calculator</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#partnerships">Partnerships</a>
+  </div>
+  <a class="btn dark" href="#demo">Book a Demo Call</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav>
+
+<main id="main">
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <span class="chip">✦ India-first custom ERP · built around your workflow</span>
+    <h1 style="margin-top:22px">Your operation, <span class="money">live.</span></h1>
+    <div class="hero-logos" aria-label="Tools the ERP connects with">
+      <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/whatsapp.svg" alt=""></span><span class="chip-text">WhatsApp orders</span></span>
+      <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/google-sheets.svg" alt=""></span><span class="chip-text">Sheets</span></span>
+      <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/upi.svg" alt=""></span><span class="chip-text">UPI matched</span></span>
+      <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/gst.svg" alt=""></span><span class="chip-text">GST docs</span></span>
+      <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/shopify.svg" alt=""></span><span class="chip-text">Shopify</span></span>
+      <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/razorpay.svg" alt=""></span><span class="chip-text">Razorpay</span></span>
+    </div>
+    <p class="lede">Custom ERP for garment units, factories, warehouses, distributors and schools. Orders, stock, production and <span class="money">money</span> on one screen, while the shift runs, shaped around how your team already works.</p>
+    <div class="hero-cta"><a class="btn dark" href="#demo">Book a demo call →</a><a class="btn" href="#roi">See what chaos is costing you</a></div>
+    <p class="hero-note">Multi-branch, role-based access, audit trail and floor scanning included. Start with one module, grow layer by layer, with migration, training and support handled by our team.</p>
+  </div>
+    <div class="hero-stage">
+    <span class="chip orbit" style="top:-8px;left:2px;z-index:4">✦ Orders read automatically</span>
+    <span class="chip orbit" style="top:-14px;right:6%;z-index:4">✦ Live stock</span>
+    <span class="chip orbit" style="bottom:16%;right:2px;z-index:4">✓ Dispatch ready</span>
+    <span class="chip orbit logo-chip" style="bottom:96px;left:-20px;z-index:4"><span class="logo-dot"><img src="/assets/logos/upi.svg" alt=""></span><span class="chip-text">UPI matched</span></span>
+    <div class="dash3d" id="heroDash" aria-label="Live ERP dashboard demonstration with example data">
+      <div class="dash-bar"><span class="dot" style="background:#E8C47A"></span><span class="dot" style="background:#C4B5FD"></span><span class="dot" style="background:#7C3AED"></span>
+      Owner dashboard · Order #4471 <span class="live">● Live · example</span>
+      <button class="dash-pause" id="heroPause" type="button">Pause</button></div>
+      <div class="dash-body">
+        <div class="dash-side" aria-hidden="true"><i class="on">⌂<small>Home</small></i><i>▦<small>Stock</small></i><i>✦<small>Sophia</small></i><i>◎<small>Sites</small></i><i>₹<small>Money</small></i></div>
+        <div class="dash-main">
+          <div class="dash-search" aria-hidden="true"><span>⌕</span><span class="q" id="dashSearchQ">Search order 4471</span><span class="caret"></span><kbd>⌘ K</kbd></div>
+          <div class="dash-kpis">
+            <div class="dash-kpi"><b id="hdOrders">316</b><span>orders today</span> <em>▲ live</em><span class="spark-bars" aria-hidden="true"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:45%"></i><i style="--h:75%"></i><i style="--h:95%"></i></span></div>
+            <div class="dash-kpi"><b id="hdPieces">1,240</b><span>pieces sewn</span> <em>96% plan</em><span class="spark-bars" aria-hidden="true"><i style="--h:50%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:88%"></i></span></div>
+            <div class="dash-kpi"><b id="hdCash">₹8.4L</b><span>collections</span> <em>matched</em><span class="spark-bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:92%"></i></span></div>
+          </div>
+          <div class="dash-chart">
+            <div class="dash-chart-head">Output vs plan
+              <span class="dash-tabs"><button type="button" class="on" id="hdTabDay">Today</button><button type="button" id="hdTabWeek">Week</button></span>
+            </div>
+            <svg viewBox="0 0 520 120" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="chartGrad" x1="0" x2="1"><stop offset="0" stop-color="#5B21B6"/><stop offset=".6" stop-color="#B45309"/><stop offset="1" stop-color="#E8C47A"/></linearGradient></defs>
+              <path class="chart-area" id="hdArea" d=""></path>
+              <path class="chart-line" id="hdLine" d=""></path>
+              <circle class="chart-dot" id="hdDot" r="6" cx="0" cy="0"></circle>
+            </svg>
+          </div>
+          <div class="dash-rows" id="hdRows"></div>
+          <div class="dash-actions">
+            <div class="dash-approve" id="hdApproveCard"><b>Approval waiting</b>
+              <span id="hdApproveText">Dispatch papers for Order #4471, GST e-invoice drafted.</span><br>
+              <button class="approve-btn" id="hdApprove" type="button" style="margin-top:9px">Approve dispatch</button>
+            </div>
+            <div class="dash-alert" id="hdAlert"><b id="hdAlertTitle">Bottleneck spotted</b>
+              <span id="hdAlertText">Line 3 is behind plan. Rebalancing pieces to Line 5.</span>
+            </div>
+          </div>
+          <div class="dash-sophia"><span class="sophia-name">Sophia</span><span id="hdSophia">Dispatch is on plan. I reminded the trims supplier and drafted the papers for you.</span></div>
+        </div>
+      </div>
+      <div class="click-cursor" id="heroCursor" aria-hidden="true"><span class="ripple"></span><svg viewBox="0 0 24 24"><path d="M5 3 L19 12 L12.5 13.5 L15.5 20 L12.8 21.2 L9.8 14.6 L5.5 18.5 Z" fill="#3B123F" stroke="#FFF7ED" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+    <p class="connect-note">A working dashboard, not a screenshot. Example data, real workflow. Tool names belong to their owners.</p>
+  </div>
+</div></header>
+
+<section aria-label="Tools we connect with"><div class="wrap" style="text-align:center"><p style="font:700 13px Manrope;letter-spacing:.14em;text-transform:uppercase;color:#92400E">Works alongside the tools your team already knows</p></div>
+<div class="marquee"><div class="mrow" id="mrow1"></div><div class="mrow rev" id="mrow2"></div></div></section>
+
+<section class="sec" id="live-systems"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Live systems, working now</div>
+  <h2>Watch a factory run on <span class="money">one system</span></h2>
+  <p>Order to dispatch on a live 3D floor: people walking, bundles moving, conveyor cartons, a robot arm and a forklift, all driven by the same dashboard. Scroll and the camera flies station to station, or use the arrows, zoom and drag. Example data, real workflow.</p></div>
+
+  <div class="live-scroll" id="liveScroll"><div class="live-sticky"><div class="live-console glass" id="liveConsole">
+    <div class="live-top">
+      <span class="live-pill"><span class="pulse-dot"></span>LIVE DEMO</span>
+      <b id="liveOrder">Order #4471 · Navy polo tees · 500 pcs</b>
+      <span class="live-clock">Shift clock <b id="liveClock">11:42 AM</b> · example data</span>
+      <button class="btn live-pause" id="livePause" type="button">Pause live demo</button>
+    </div>
+    <div class="live-grid">
+      <div class="cam" id="camBox" aria-label="Factory floor camera view. Drag to pan.">
+        <div class="factory3d" id="factory3d" role="img" aria-label="Live 3D garment factory: workers walking, sewing lines running, cartons on a conveyor, a robot arm packing and a forklift driving the aisle"></div><div class="cam-hud"><span class="cam-name" id="camName">Camera · Overview</span><div class="cam-btns"><button type="button" id="camPrev" aria-label="Previous camera view">←</button><button type="button" id="camNext" aria-label="Next camera view">→</button><button type="button" id="camOut" aria-label="Zoom out">−</button><button type="button" id="camIn" aria-label="Zoom in">+</button><button type="button" id="camReset" aria-label="Reset camera">⌂</button></div></div><p class="cam-hint">Live 3D floor · drag to orbit · arrows move station to station</p>
+      </div>
+      <div class="live-dash">
+        <div class="live-kpis">
+          <div class="kpi"><b id="kPieces">1,240</b><span>pieces sewn today</span></div>
+          <div class="kpi"><b id="kPlan">96%</b><span>plan achieved</span></div>
+          <div class="kpi"><b id="kQuality">98%</b><span>quality pass</span></div>
+          <div class="kpi"><b id="kCartons">482</b><span>cartons dispatched</span></div>
+        </div>
+        <div class="spark"><div class="spark-head"><span>Output trend</span><span>live</span></div><svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><polyline class="spark-line" id="sparkLine" points=""></polyline><circle id="sparkDot" r="4.5" fill="#B45309" stroke="#fff" stroke-width="2"></circle></svg></div><div class="live-stage-head"><span>Now running</span><b id="liveStageName">Sewing · Line 2</b></div>
+        <div class="live-alert" id="liveAlert" role="status"></div>
+        <div class="live-track"><div class="live-fill" id="liveFill"></div></div>
+        <div class="live-stages" id="liveStages"></div>
+        <ul class="live-feed" id="liveFeed" aria-live="off"></ul>
+        <div class="sophia-note" style="margin-top:14px"><span class="sophia-name">Sophia</span><p id="liveSophia">Line 2 is on plan. I have reminded the trims supplier and drafted the dispatch papers for your approval.</p></div>
+      </div>
+    </div>
+    <div class="live-ticker" aria-hidden="true"><div class="ticker-row" id="tickerRow"></div></div>
+  </div></div></div>
+
+  <h3 class="live-sub">Every operation, running at the same time</h3>
+  <p class="live-subp">Factory, warehouse, distributor, school and owner panels update together, the way one ERP keeps every site reading the same numbers. Example data throughout.</p>
+  <div class="slot-label-row"><span class="preview-motion">Live 3D</span></div>
+  <div class="scenes video-slot" data-video-slot="operation-scenes">
+    <article class="scene glass"><span class="exlabel">● Live · example</span><div class="scene-img"><canvas class="scene-canvas" data-scene="garment" role="img" aria-label="Live 3D garment floor with sewing stations, conveyor cartons and workers"></canvas></div>
+      <div class="scene-body"><h3>Garment floor</h3><p>Line-wise output against plan, bundle by bundle. A slipping line flags itself before the shipment date does.</p>
+      <div class="mini-bar"><i data-live-bar="72"></i></div>
+      <div class="counters"><div class="counter"><b data-live-inc="11" data-live-val="1240">1,240</b><span>pieces today</span></div><div class="counter"><b data-live-inc="0" data-live-val="96" data-live-suffix="%">96%</b><span>plan achieved</span></div><div class="counter"><b data-live-status="3 styles at risk|2 styles at risk|All styles on plan">3 styles at risk</b><span>watch list</span></div></div></div></article>
+    <article class="scene glass"><span class="exlabel">● Live · example</span><div class="scene-img"><canvas class="scene-canvas" data-scene="warehouse" role="img" aria-label="Live 3D warehouse with racks, conveyor, forklift and scanning worker"></canvas></div>
+      <div class="scene-body"><h3>Warehouse dispatch</h3><p>Pick, pack, label, load. Stock decrements with every scan, so the godown and the office finally agree.</p>
+      <div class="mini-bar"><i data-live-bar="58"></i></div>
+      <div class="counters"><div class="counter"><b data-live-inc="4" data-live-val="482">482</b><span>cartons out</span></div><div class="counter"><b data-live-inc="1" data-live-val="18">18</b><span>vehicles loaded</span></div><div class="counter"><b data-live-status="99% pick accuracy|98% pick accuracy|99% pick accuracy">99% pick accuracy</b><span>quality</span></div></div></div></article>
+    <article class="scene glass"><span class="exlabel">● Live · example</span><div class="scene-img"><canvas class="scene-canvas" data-scene="distributor" role="img" aria-label="Live 3D distributor shop with delivery van, crates and loading workers"></canvas></div>
+      <div class="scene-body"><h3>Distributor desk</h3><p>Orders, schemes, outstanding and collections in one ledger view, with no month-end reconciliation marathon.</p>
+      <div class="mini-bar"><i data-live-bar="64"></i></div>
+      <div class="counters"><div class="counter"><b data-live-inc="3" data-live-val="316">316</b><span>orders today</span></div><div class="counter"><b data-live-inc="1" data-live-val="42">42</b><span>routes planned</span></div><div class="counter"><b data-live-status="7 payments pending|6 payments pending|5 payments pending">7 payments pending</b><span>collections</span></div></div></div></article>
+    <article class="scene glass"><span class="exlabel">● Live · example</span><div class="scene-img"><canvas class="scene-canvas" data-scene="school" role="img" aria-label="Live 3D school with moving bus, walking students and a waving flag"></canvas></div>
+      <div class="scene-body"><h3>School office</h3><p>Admissions, attendance, fees and bus routes in one system. Parents get answers before they call the office.</p>
+      <div class="mini-bar"><i data-live-bar="81"></i></div>
+      <div class="counters"><div class="counter"><b data-live-inc="2" data-live-val="1184">1,184</b><span>present today</span></div><div class="counter"><b data-live-inc="1" data-live-val="96">96</b><span>fees paid today</span></div><div class="counter"><b data-live-status="Bus 4 on route|Bus 4 reached gate|All buses departed">Bus 4 on route</b><span>transport</span></div></div></div></article>
+    <article class="scene glass"><span class="exlabel">● Live · example</span><div class="scene-img"><canvas class="scene-canvas" data-scene="owner" role="img" aria-label="Live 3D owner control room with animated dashboard and factory behind glass"></canvas></div>
+      <div class="scene-body"><h3>Owner control room</h3><p>Money, stock, production and approvals on one screen, with alerts that arrive while there is still time to act.</p>
+      <div class="mini-bar"><i data-live-bar="67"></i></div>
+      <div class="counters"><div class="counter"><b data-live-inc="1" data-live-val="3">3</b><span>approvals waiting</span></div><div class="counter"><b data-live-status="Cash position live|Collections updated|Dispatch on plan">Cash position live</b><span>money view</span></div><div class="counter"><b data-live-inc="0" data-live-val="96" data-live-suffix="%">96%</b><span>plan achieved</span></div></div></div></article>
+    <article class="scene glass"><span class="exlabel">● Live · example</span><div class="scene-img"><canvas class="scene-canvas" data-scene="connected" role="img" aria-label="Live 3D connected sites sending data into one ERP hub"></canvas></div>
+      <div class="scene-body"><h3>Every site connected</h3><p>Factory, warehouse, distributor, school and owner read the same live numbers, wherever they are in India.</p>
+      <div class="mini-bar"><i data-live-bar="74"></i></div>
+      <div class="counters"><div class="counter"><b data-live-inc="1" data-live-val="6">6</b><span>sites synced</span></div><div class="counter"><b data-live-inc="5" data-live-val="842">842</b><span>orders moving</span></div><div class="counter"><b><a href="#connected" style="color:#92400E">See it live ↓</a></b><span>connected view</span></div></div></div></article>
+  </div>
+</div></section>
+
+<section class="sec" id="why-custom"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Why custom ERP matters</div>
+  <h2>Generic software makes you bend. Custom makes the <span class="money">money</span> visible.</h2>
+  <p>Your workflow is not a template. The way orders arrive, fabric is reserved, lines are balanced and dispatch is promised is exactly how your business makes money. Custom ERP protects that, instead of flattening it.</p></div>
+  <div class="grid3">
+    <article class="svc glass"><div class="ic">✦</div><h3>Fit beats features</h3><p>A generic package has a thousand features and still misses your one critical step, so the team goes back to registers and chat threads. Custom ERP is built around your exact steps, so the system is the easiest way to work, not extra work.</p><p class="out">Adoption is the real feature</p></article>
+    <article class="svc glass"><div class="ic">◎</div><h3>Leaks become visible</h3><p>Delayed styles, idle stock, missed collections and rework hide between tools. One live system joins order, stock, production and payment, so a leak shows up the day it starts, while it is still cheap to fix.</p><p class="out">Time, errors and cash in one view</p></article>
+    <article class="svc glass"><div class="ic">◆</div><h3>You own the advantage</h3><p>Licences rent you someone else's process forever. A custom system is your asset: it grows module by module with your operation, and the way you run becomes harder for competitors to copy.</p><p class="out">Built once, grown with you</p></article>
+  </div>
+  <div class="layers-wrap glass">
+    <div>
+      <h3 style="font-size:24px;margin-bottom:12px">One system, layer by layer</h3>
+      <p style="margin:0 0 18px">Floor scans and messages land at the bottom. Your workflow shapes them, approvals guard them, and owners read the result at the top. Hover or scroll and the layers separate so you can see the anatomy.</p>
+      <p style="margin:0 0 22px"><b style="color:var(--aub)">The honest test:</b> if a generic package truly fits your process, use it and save the money. If your team keeps working around the software, custom ERP is not a luxury. It is the fix.</p>
+      <a class="btn dark" href="#compare">See the honest comparison →</a>
+    </div>
+    <div class="video-slot layers-slot" data-video-slot="layer-system"><canvas class="layers-canvas" id="layersCanvas" role="img" aria-label="Live 3D exploded ERP layers separating and assembling while data packets rise through them"></canvas><span class="preview-motion">Live 3D</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="functions"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">ERP functions, live</div>
+  <h2>Every important function, <span class="money">working</span> on one dashboard</h2>
+  <p>Inventory, production, orders, purchase, sales, accounts, HR, dispatch and reports, the modules every serious ERP is judged on, shown working instead of listed. Click the arrows or watch the cursor run the dashboard. Example data, real workflow.</p></div>
+  <div class="fn-console glass" id="fnConsole">
+    <div class="fn-bar">
+      <button type="button" id="fnPrev" aria-label="Previous ERP function">←</button>
+      <div class="fn-title"><span id="fnCount">Function 1 of 9</span><b id="fnName">Inventory</b></div>
+      <button type="button" id="fnNext" aria-label="Next ERP function">→</button>
+    </div>
+    <div class="fn-chips" id="fnChips"></div>
+    <div class="live-grid">
+      <div class="cam fn-cam" id="fnCam"><div class="fn-visual" id="fnVisual"><div class="fn-board" id="fnBoard" aria-hidden="true"></div><span class="fn-packet"></span><span class="fn-packet p2"></span><span class="fn-packet p3"></span><span class="fn-orbit-chip" id="fnChip1" style="left:5%;top:7%">Live stock</span><span class="fn-orbit-chip" id="fnChip3" style="right:5%;bottom:15%;animation-delay:-3.4s">Every site synced</span></div><div class="cam-hud"><span class="cam-name" id="fnCamName">Camera · Warehouse aisle</span><div class="cam-btns"><button type="button" id="fnCamPrev" aria-label="Previous function panel">←</button><button type="button" id="fnCamNext" aria-label="Next function panel">→</button><button type="button" id="fnCamZoom" aria-label="Toggle camera zoom, overview or close up">⤢</button></div></div><p class="cam-hint">Camera pans panel to panel · arrows move between functions</p></div><div class="live-dash">
+        <p id="fnDesc" style="margin:0 0 18px;font-size:15.5px"></p>
+        <div class="live-kpis" id="fnKpis"></div>
+        <div class="live-stage-head"><span>Live activity</span><b id="fnStatus"></b></div>
+        <div class="live-track"><div class="live-fill" id="fnFill"></div></div>
+        <ul class="live-feed" id="fnFeed"></ul><div class="fn-work"><div class="fn-work-head"><span>Working dashboard</span><span>example data</span></div><div class="dash-actions"><div class="dash-approve"><b>Approval waiting</b><span id="fnApproveText">Inventory update is ready for one-tap approval.</span><br><button class="approve-btn" id="fnApprove" type="button" style="margin-top:9px">Approve update</button></div><div class="dash-alert" id="fnAlert"><b id="fnAlertTitle">Needs attention</b><span id="fnAlertText">One item is waiting longer than usual in this function.</span></div></div><div class="fn-mini-bars" id="fnMiniBars" aria-hidden="true"></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="connected"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Tools collaborating, live</div>
+  <h2>Your tools keep working. The ERP makes them <span class="money">agree</span>.</h2>
+  <p>Watch data move: an order in chat, a sheet update, a payment and a GST invoice all flow into one ERP, and the dashboard updates itself. Nobody retypes anything.</p></div>
+  <div class="flow-wrap glass" id="flowWrap">
+    <div class="tool-stack">
+      <div class="tool-ui">
+        <div class="tool-head"><span class="logo-dot"><img src="/assets/logos/whatsapp.svg" alt=""></span><span class="chip-text">WhatsApp order</span></div>
+        <div class="bubble in">500 navy polo tees, M and L. Dispatch by Friday?</div>
+        <div class="bubble out">Order drafted in ERP ✓<span class="typing"><i></i><i></i><i></i></span></div>
+      </div>
+      <div class="tool-ui">
+        <div class="tool-head"><span class="logo-dot"><img src="/assets/logos/microsoft-excel.svg" alt=""></span><span class="chip-text">Excel sheet</span></div>
+        <div class="sheet" aria-hidden="true"><span>Style</span><span>Qty</span><span>Status</span><span>4418</span><span>500</span><span class="hl">Planned</span><span>4419</span><span>800</span><span>Cutting</span></div>
+      </div>
+      <div class="tool-ui">
+        <div class="tool-head"><span class="logo-dot"><b class="logo-letter" aria-hidden="true">T</b></span><span class="chip-text">Tally</span><span aria-hidden="true">+</span><span class="logo-dot"><img src="/assets/logos/upi.svg" alt=""></span><span class="chip-text">UPI</span><span aria-hidden="true">+</span><span class="logo-dot"><img src="/assets/logos/gst.svg" alt=""></span><span class="chip-text">GST</span></div>
+        <div class="ledger"><span>Invoice #2214</span><b class="ok">E-invoice drafted ✓</b><span>UPI payment</span><b class="ok">Matched ✓</b></div>
+      </div>
+    </div>
+    <div class="flow-mid" aria-hidden="true">
+      <span class="packet p1"></span><span class="packet p2"></span><span class="packet p3"></span>
+      <div class="hub"><span class="hub-ring"></span><b>✦ ERP</b><span>one live system</span></div>
+      <span class="packet p4"></span><span class="packet p5"></span>
+    </div>
+    <div class="tool-ui dash-ui">
+      <div class="tool-head">✦ Live dashboard <span class="live" style="margin-left:auto">● Live · example</span></div>
+      <div class="live-kpis">
+        <div class="kpi"><b id="flowOrders">316</b><span>orders today</span></div>
+        <div class="kpi"><b id="flowStock">12,840</b><span>units in stock</span></div>
+        <div class="kpi"><b id="flowCash">96%</b><span>payments matched</span></div>
+        <div class="kpi"><b id="flowDispatch">482</b><span>cartons dispatched</span></div>
+      </div>
+      <div class="flow-mini-chart" aria-hidden="true"><div class="fmh"><span>Orders this week</span><span>live</span></div><span class="spark-bars"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:90%"></i><i style="--h:82%"></i></span></div>
+      <ul class="live-feed" id="flowFeed"></ul>
+    </div>
+  </div>
+
+
+  <div class="workflow-panel glass" id="workflowPanel">
+    <div class="workflow-head">
+      <div><h3>Live workflows, node by node</h3>
+      <p>Follow the beam. Each step lights up as the work reaches it, with the owner and the next action already attached. Example workflow, real sequence.</p></div>
+      <div class="workflow-tabs" id="workflowTabs" role="tablist" aria-label="Workflow examples"></div>
+    </div>
+    <div class="workflow-canvas" id="workflowCanvas">
+      <svg class="workflow-svg" id="workflowSvg" aria-hidden="true">
+        <defs><linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7C3AED"/><stop offset=".55" stop-color="#B45309"/><stop offset="1" stop-color="#E8C47A"/>
+        </linearGradient></defs>
+        <path class="beam-track" id="beamTrack" d=""></path>
+        <path class="beam-glow" id="beamGlow" d=""></path>
+        <circle class="beam-packet" id="beamPacket" r="7" cx="-20" cy="-20"></circle>
+      </svg>
+      <div class="workflow-nodes" id="workflowNodes"></div>
+    </div>
+    <div class="workflow-foot"><span class="wf-status" id="workflowStatus">Order received</span>
+      <span>Beam moves on its own. Tap an industry to run its workflow.</span>
+      <span class="live">● Live · example</span></div>
+  </div>
+
+  <h3 class="live-sub">Connected sites across India</h3>
+  <p class="live-subp">Example sites on one system: orders, stock and money move between cities without a single phone call to ask for an update.</p>
+  <div class="sites-wrap glass">
+    <div class="sites-box video-slot" data-video-slot="india-connected"><canvas class="sites-canvas" id="sitesCanvas" role="img" aria-label="Live 3D connected sites across India with pulsing pins, animated route arcs and order packets travelling between cities"></canvas><div class="sites-hud" aria-hidden="true"><span class="sites-hud-dot"></span>Live ERP · <b id="sitesHud">842</b> orders moving</div><span class="preview-motion">Live 3D</span></div>
+    <div>
+      <ul class="site-list">
+        <li><b>Delhi</b><span>Head office and approvals</span></li>
+        <li><b>Ahmedabad</b><span>Garment factory, Line 1 to 6</span></li>
+        <li><b>Mumbai</b><span>Warehouse and dispatch</span></li>
+        <li><b>Hyderabad</b><span>Distributor network</span></li>
+        <li><b>Bengaluru</b><span>Sales and collections</span></li>
+        <li><b>Chennai</b><span>School and transport</span></li>
+      </ul>
+      <div class="live-stage-head"><span>Orders moving now</span><b id="sitesRoute">Ahmedabad → Mumbai</b></div>
+      <div class="live-track"><div class="live-fill" id="sitesFill" style="width:35%"></div></div>
+      <ul class="live-feed" id="sitesFeed"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="industries"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Industries</div><h2>One foundation, shaped around <span class="money">your</span> floor</h2>
+  <p>Tap an industry to see its workflow, where the money leaks today, and the tools it already runs on.</p></div>
+  <div class="chapter-bar"><button type="button" id="indPrev" aria-label="Previous industry chapter">←</button>
+  <span id="indChapter">Chapter 1 of 4 · Garment / Factory</span>
+  <button type="button" id="indNext" aria-label="Next industry chapter">→</button></div>
+  <div class="acc glass" id="indAcc"></div>
+</div></section>
+<section class="sec" id="solutions"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Inside the system</div><h2>Scattered tasks, sorted into <span class="money">lanes</span></h2></div>
+  <div class="bento">
+    <div class="card glass spot"><h3>Modules that switch with your day</h3>
+      <div class="tabs" id="modTabs"></div>
+      <div class="modview" id="modView"></div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <p style="font-size:12.5px;color:var(--mut)">Example output trend, illustrative only.</p></div>
+    <div class="card glass spot"><h3>Everything lands in a lane, with an owner</h3>
+      <p style="font-size:14.5px">The message, the sheet and the phone call stop living in three places. Each task gets a lane, a person and a deadline.</p>
+      <div class="lanes">
+        <div class="lane"><h4>Arrives</h4>
+          <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/whatsapp.svg" alt=""></span><span class="chip-text">WhatsApp order</span></span>
+          <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/microsoft-excel.svg" alt=""></span><span class="chip-text">Excel sheet v7</span></span>
+          <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/instagram.svg" alt=""></span><span class="chip-text">Instagram enquiry</span></span></div>
+        <div class="lane"><h4>Sorted</h4>
+          <span class="chip">✦ Order drafted</span><span class="chip">✦ Stock checked</span><span class="chip">✦ Owner assigned</span></div>
+        <div class="lane"><h4>Done</h4>
+          <span class="chip">✓ Approved</span><span class="chip">✓ Invoice drafted</span><span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/upi.svg" alt=""></span><span class="chip-text">Payment matched</span></span></div>
+      </div>
+      <p style="font-size:14px;margin-top:18px"><b style="color:var(--aub)">Approval chain:</b> Store → Manager → Owner, with escalation if a step sits too long. Nothing waits in someone’s inbox.</p>
+    </div>
+  </div>
+</div></section>
+
+<div id="automation-root"></div>
+
+<section class="sec" id="services"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Services</div><h2>What we build, and where we <span class="money">start</span></h2>
+  <p>Fixed-scope first module, data migration, team training and go-live support, the way established ERP partners de-risk a rollout, without licence lock-in. Honest scope, in the open.</p></div>
+  <div class="grid3" id="svcGrid"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Before / After</div><h2>Chaos on the left. <span class="money">Calm</span> on the right.</h2></div>
+    <div class="ba" id="ba">
+    <canvas class="ba-canvas" id="baCanvas" role="img" aria-label="3D comparison: on the left, scattered tools and papers tumble in chaos; on the right, one calm ERP pipeline flows in order"></canvas>
+    <span class="ba-tag ba-tag-before">Before</span>
+    <span class="ba-tag ba-tag-after">After</span>
+    <span class="ba-caption ba-cap-before">Five tools, five versions of truth</span>
+    <span class="ba-caption ba-cap-after">One system, live and calm</span>
+    <div class="ba-handle"><span class="ba-knob">⇔</span></div>
+    <input type="range" id="baRange" min="4" max="96" value="50" aria-label="Reveal after state">
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin-top:14px">Both sides are live 3D. The slider sweeps on its own until you grab it. Illustrative contrast, not a client claim.</p>
+</div></section>
+
+<section class="sec" id="roi"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">ROI calculator</div>
+  <h2>What is manual follow-up <span class="money">costing</span> you?</h2>
+  <p>Pick your industry, tell us roughly how your team works today, and see transparent scenario bands. No guaranteed savings, assumptions are shown, and you can argue with every one of them.</p></div>
+  <div class="split">
+    <div class="formcard glass">
+      <label class="fl" for="roiInd">Your industry</label>
+      <select id="roiInd"><option value="garment">Garment / Factory</option><option value="warehouse">Warehouse</option><option value="distributor">Distributor</option><option value="school">School</option></select>
+      <label class="fl" for="roiPeople">People who chase updates / retype data: <b id="roiPeopleVal">8</b></label>
+      <input type="range" class="roi-range" id="roiPeople" min="1" max="60" value="8">
+      <label class="fl" for="roiHours">Hours each spends weekly on follow-ups &amp; re-entry: <b id="roiHoursVal">6</b></label>
+      <input type="range" class="roi-range" id="roiHours" min="1" max="25" value="6">
+      <label class="fl" for="roiCost">Average monthly cost per person (₹)</label>
+      <input type="number" id="roiCost" value="35000" min="5000" step="1000">
+      <label class="fl">Tools you run on today</label>
+      <div class="picker" id="roiTools"></div>
+    </div>
+    <div class="result">
+      <h3>Time your team could win back</h3>
+      <div class="big-num" id="roiBig">, </div>
+      <p id="roiSub" style="margin:6px 0 0"></p>
+      <div class="bands">
+        <div class="band"><b id="band25">, </b><span>Careful scenario · 25% of chase-time removed</span></div>
+        <div class="band"><b id="band40">, </b><span>Typical scenario · 40% removed</span></div>
+        <div class="band"><b id="band55">, </b><span>Strong scenario · 55% removed</span></div>
+      </div>
+      <p class="assump" id="roiAssump"></p>
+      <p class="assump">These are scenarios, not promises. Your real number depends on process discipline, data quality and how much of the workflow we automate first, which is exactly what the free blueprint maps.</p>
+      <a class="btn" href="#blueprint" style="background:var(--champ);border:0;color:#3B123F;margin-top:8px">Get my free blueprint →</a>
+    </div>
+  </div>
+</div></section>
+<div id="planning-root"></div>
+
+<section class="sec" id="compare"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Honest comparison</div><h2>Custom ERP vs the <span class="money">alternatives</span></h2>
+  <p>Including when the alternative is genuinely enough. If generic fits you, we’ll say so on the demo call.</p></div>
+  <div class="cmp-tabs" id="cmpTabs"></div>
+  <div class="cmp glass" id="cmpTable"></div>
+  <p style="font-size:13px;color:var(--mut);margin-top:14px">Product names belong to their owners; comparison is nominative and based on typical fit, not a partnership or endorsement.</p>
+</div></section>
+
+<section class="sec" id="pricing"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Pricing &amp; engagement</div><h2>Clear signals, <span class="money">no invented prices</span></h2>
+  <p>Custom software priced off a price list would be fiction. Here is how engagement actually works, exact scope and cost come from your blueprint, in writing, before you commit.</p></div>
+  <div class="grid3">
+    <article class="svc glass"><div class="ic">✦</div><h3>Free Blueprint / Readiness Audit</h3><p>We map your workflow, tools and leak points, then hand you a written blueprint: modules, sequence, effort. Yours to keep, whoever builds it.</p><p class="out"><a href="#blueprint">Start here · no commitment →</a></p></article>
+    <article class="svc glass"><div class="ic">◆</div><h3>First Module, fixed scope</h3><p>One painful workflow, built and adopted first, orders, stock, approvals or fees. Fixed scope agreed upfront so cost is predictable.</p><p class="out">Small teams start here</p></article>
+    <article class="svc glass"><div class="ic">⬢</div><h3>Full ERP / Enterprise layers</h3><p>The complete system, or custom layers alongside your existing core (SAP, Dynamics, NetSuite) where generic screens slow your floor down.</p><p class="out">Scoped per operation</p></article>
+  </div>
+</div></section>
+
+<section class="sec" id="sophia"><div class="wrap">
+  <div class="split">
+    <div>
+      <div class="eyebrow">Meet Sophia</div>
+      <h2>An assistant who already read the <span class="money">registers</span></h2>
+      <div style="display:flex;gap:22px;align-items:center;margin:28px 0">
+        <div class="avatar-wrap"><img src="/assets/sophia.webp" alt="Sophia, the ERP AI brand mascot"><span class="online"></span></div>
+        <div><h3 style="font-size:24px">Sophia</h3><p style="margin:6px 0 0;font-size:14.5px">ERP requirements assistant · brand mascot, not a real person<br><span style="color:#166534;font-weight:700">● Online</span> · replies on this site</p></div>
+      </div>
+      <p>Sophia reads what already reaches your team, orders, bills, questions, drafts the ERP entry, and lines up the next step. A person approves anything that matters. On this website she helps you scope your enquiry before a human calls you.</p>
+      <div class="toolcluster"><small>Works alongside</small>
+        <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/whatsapp.svg" alt=""></span><span class="chip-text">WhatsApp</span></span>
+        <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/gmail.svg" alt=""></span><span class="chip-text">Gmail</span></span>
+        <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/upi.svg" alt=""></span><span class="chip-text">UPI</span></span>
+        <span class="chip logo-chip"><span class="logo-dot"><img src="/assets/logos/gst.svg" alt=""></span><span class="chip-text">GST</span></span></div>
+    </div>
+    <div class="chatbox glass" id="sophiaChat" data-chat-box>
+      <div class="msgs" data-chat="messages" aria-live="polite"></div>
+      <div class="quick" data-chat="replies"></div>
+      <form class="chatrow" data-chat="form"><input type="text" placeholder="Type your answer…" aria-label="Message Sophia" autocomplete="off" maxlength="600">
+      <button class="btn dark" type="submit">Send</button></form>
+      <p class="chat-error" data-chat="error" role="alert"></p>
+      <p class="chat-privacy">By sharing your email or WhatsApp number, you agree that our ERP team may contact you about your requirement.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Work / proof</div><h2>Systems in daily use, <span class="money">anonymised</span></h2>
+  <p>Client names stay private until they choose otherwise. What the systems do is the proof.</p></div>
+  <div class="ui" id="projects-root"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Process</div><h2>From chaos to system, in <span class="money">four moves</span></h2></div>
+  <div class="process">
+    <div class="pstep glass"><div class="n">01</div><h3>Blueprint</h3><p>We walk your workflow, list every tool and leak, and write the plan, free, and yours to keep.</p></div>
+    <div class="pstep glass"><div class="n">02</div><h3>First module</h3><p>The single most painful workflow goes live first, with your team trained on the floor, not in a classroom.</p></div>
+    <div class="pstep glass"><div class="n">03</div><h3>Automate</h3><p>Sophia and AI flows take over typing, checking and chasing, humans keep approval control.</p></div>
+    <div class="pstep glass"><div class="n">04</div><h3>Grow</h3><p>Modules layer on as adoption proves out. Reports sharpen. The next leak gets plugged.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">FAQ</div><h2>Asked on every <span class="money">demo call</span></h2></div>
+  <div id="faqList"></div>
+</div></section>
+<section class="sec" id="partnerships"><div class="wrap">
+  <div class="split">
+    <div><div class="eyebrow">Partnerships</div>
+      <h2>Paid partnerships, <span class="money">evaluated properly</span></h2>
+      <p>Agencies, consultants, creators and industry communities: if your audience runs operations-heavy businesses, a paid partnership can work for both sides. We evaluate fit, audience and format, sponsorships, co-created content, referral arrangements, and reply with a clear yes, no, or what would make it a yes.</p>
+      <p><b style="color:var(--aub)">Our plan:</b> every partnership enquiry gets a reply within 48 hours. A media kit is available on request once we’ve seen your details.</p>
+      <div class="glass-art" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <form class="formcard glass" data-form="partnership" novalidate>
+      <h3>Partnership evaluation</h3>
+      <label class="fl" for="pName">Your name</label><input type="text" id="pName" name="name" required maxlength="200" autocomplete="name" placeholder="Full name">
+      <label class="fl" for="pEmail">Email</label><input type="email" id="pEmail" name="email" required maxlength="254" autocomplete="email" placeholder="you@company.com">
+      <label class="fl" for="pAudience">Who is your audience?</label><input type="text" id="pAudience" name="audience" maxlength="500" placeholder="e.g. garment manufacturers, 40k followers">
+      <label class="fl" for="pIdea">Partnership idea</label><textarea id="pIdea" name="idea" maxlength="2000" placeholder="Format, timing, what success looks like…"></textarea>
+      <button class="btn dark" type="submit" style="margin-top:20px;width:100%;justify-content:center">Request evaluation</button>
+      <p class="form-note">By sending this form, you agree that our team may contact you about it.</p>
+      <div class="form-msg" role="status"></div>
+      <div class="form-msg form-msg--error" role="alert"></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="sec" id="demo"><div class="wrap">
+  <div class="split">
+    <div><div class="eyebrow">Book a demo call</div>
+      <h2>Show us your <span class="money">chaos</span>. We’ll show you the system.</h2>
+      <p>Tell us your industry and the tools you run on. On the call we walk your actual workflow, mark where money leaks, and outline your free blueprint. No pressure, no generic deck.</p>
+      <div class="glass" style="padding:24px;margin-top:22px;border-style:dashed">
+        <h3>Calendly, coming soon</h3>
+        <p style="font-size:14.5px;margin:8px 0 0">Self-serve booking link will sit here once finalised. Until then, the form beside this is how a call gets scheduled.</p></div>
+      <p style="font-size:14px;margin-top:20px">Prefer to scope it first? <a href="#sophia" style="font-weight:700;color:var(--aub)">Chat with Sophia ↑</a>, she’ll ask the same questions a good consultant would.</p>
+    </div>
+    <form class="formcard glass" data-form="demo" novalidate>
+      <h3>Request your demo call</h3>
+      <div class="form-pair">
+        <div><label class="fl" for="dName">Your name</label><input type="text" id="dName" name="name" required maxlength="200" autocomplete="name" placeholder="Full name"></div>
+        <div><label class="fl" for="dCompany">Company <small>optional</small></label><input type="text" id="dCompany" name="company" maxlength="200" autocomplete="organization" placeholder="Company name"></div>
+        <div><label class="fl" for="dEmail">Work email</label><input type="email" id="dEmail" name="email" required maxlength="254" autocomplete="email" placeholder="you@company.com"></div>
+        <div><label class="fl" for="dPhone">WhatsApp / phone <small>optional</small></label><input type="tel" id="dPhone" name="phone" maxlength="40" autocomplete="tel" placeholder="+91 98765 43210"></div>
+      </div>
+      <label class="fl" for="dIndustry">Industry</label>
+      <select id="dIndustry" name="industry"><option>Garment / Factory</option><option>Warehouse</option><option>Distributor</option><option>School</option><option>Other operations</option></select>
+      <label class="fl" id="dToolsLabel">Tools you run on today</label>
+      <div class="picker" id="demoTools" role="group" aria-labelledby="dToolsLabel"></div>
+      <label class="fl" for="dHeadache">Biggest daily headache</label><textarea id="dHeadache" name="headache" maxlength="1200" placeholder="e.g. Order status lives in three WhatsApp groups…"></textarea>
+      <button class="btn dark" type="submit" style="margin-top:20px;width:100%;justify-content:center">Book my demo call</button>
+      <p class="form-note">By sending this form, you agree that our team may contact you about it.</p>
+      <div class="form-msg" role="status"></div>
+      <div class="form-msg form-msg--error" role="alert"></div>
+    </form>
+  </div>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="#top" style="color:#FFF7ED"><span class="brandmark">✦</span>ERP AI</a>
+      <p>Custom ERP and AI automation for operations-heavy teams. India-first, built around your workflow.</p>
+      <div><span class="social-ph">Instagram · coming soon</span><span class="social-ph">LinkedIn · coming soon</span><span class="social-ph">YouTube · coming soon</span></div></div>
+    <div><h3>Explore</h3><p class="foot-links"><a href="#industries">Industries</a><a href="#services">Services</a><a href="#live-systems">Live Systems</a><a href="#roi">ROI Calculator</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#partnerships">Partnerships</a></p></div>
+    <div><h3>Start</h3><p class="foot-links"><a href="#demo">Book a demo call</a><a href="#blueprint">ERP blueprint</a><a href="#audit">Readiness audit</a><a href="#automation">Automation demo</a><a href="#sophia">Chat with Sophia</a><a href="#faq">FAQ</a><a href="#work">Our work</a></p></div>
+  </div>
+  <div class="foot-strip" id="footStrip" aria-label="Tools we connect with"></div>
+  <p class="trademark">All product names, logos and brands shown (including WhatsApp, Microsoft Excel, Tally, Google Sheets, Instagram, UPI, GST, Odoo, Zoho, NetSuite and SAP) are the property of their respective owners. They are shown nominatively to indicate tools we connect with or work alongside; no partnership, sponsorship or endorsement is implied. Example data on this page is illustrative and labelled as such.</p>
+</div></footer>
+
+<button class="fab" id="fab" type="button" aria-label="Ask Sophia" aria-expanded="false" aria-controls="fabPanel">
+  <span class="avatar-wrap fab-avatar"><img src="/assets/sophia.webp" alt=""><span class="online"></span></span>
+  <span><b>Ask Sophia</b><span>ERP requirements assistant</span></span>
+</button>
+<div class="fab-panel glass" id="fabPanel" data-chat-box role="dialog" aria-label="Chat with Sophia">
+  <div class="fab-head"><span class="sophia-name">Sophia</span><span>ERP requirements assistant</span><button type="button" id="fabClose" aria-label="Close chat">✕</button></div>
+  <div class="msgs" data-chat="messages"></div>
+  <div class="quick" data-chat="replies"></div>
+  <form class="chatrow" data-chat="form"><input type="text" placeholder="Type your answer…" aria-label="Message Sophia" autocomplete="off" maxlength="600">
+  <button class="btn dark" type="submit">Send</button></form>
+  <p class="chat-error" data-chat="error" role="alert"></p>
+  <p class="chat-privacy">By sharing your email or WhatsApp number, you agree that our ERP team may contact you about your requirement.</p>
+</div>
+<div class="ui" id="popup-root"></div>
+<div class="ui" id="print-root" aria-hidden="true"></div>
+<noscript>This site needs JavaScript for its live demos, planning tools and forms. Please enable it and reload the page.</noscript>
+</body>
 </html>

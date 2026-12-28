@@ -3,7 +3,7 @@
 
 CREATE TABLE IF NOT EXISTS leads (
     id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    lead_type   TEXT NOT NULL CHECK (lead_type IN ('erp_audit', 'erp_blueprint', 'chat', 'contact', 'popup')),
+    lead_type   TEXT NOT NULL CHECK (lead_type IN ('erp_audit', 'erp_blueprint', 'chat', 'contact', 'popup', 'demo', 'partnership')),
     status      TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'qualified', 'won', 'lost')),
     company     TEXT NOT NULL DEFAULT '',
     name        TEXT NOT NULL DEFAULT '',
@@ -65,6 +65,24 @@ CREATE TABLE IF NOT EXISTS contact_requests (
     id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     lead_id     BIGINT NOT NULL UNIQUE REFERENCES leads(id) ON DELETE CASCADE,
     message     TEXT NOT NULL DEFAULT '',
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- "Book a demo call" form.
+CREATE TABLE IF NOT EXISTS demo_requests (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    lead_id     BIGINT NOT NULL UNIQUE REFERENCES leads(id) ON DELETE CASCADE,
+    tools       TEXT[] NOT NULL DEFAULT '{}',
+    headache    TEXT NOT NULL DEFAULT '',
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- "Partnership evaluation" form.
+CREATE TABLE IF NOT EXISTS partnership_requests (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    lead_id     BIGINT NOT NULL UNIQUE REFERENCES leads(id) ON DELETE CASCADE,
+    audience    TEXT NOT NULL DEFAULT '',
+    idea        TEXT NOT NULL DEFAULT '',
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 

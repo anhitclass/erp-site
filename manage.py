@@ -44,12 +44,12 @@ def create_db():
 
 
 # In this order, so every row is copied after the row it refers to.
-COPY_TABLES = ("leads", "erp_audits", "erp_blueprints", "contact_requests", "popup_signups", "chat_sessions",
-               "chat_messages", "website_events", "site_settings", "admin_users", "admin_activity")
+COPY_TABLES = ("leads", "erp_audits", "erp_blueprints", "contact_requests", "popup_signups", "demo_requests",
+               "partnership_requests", "chat_sessions", "chat_messages", "website_events", "site_settings", "admin_users", "admin_activity")
 
 
-def copy_current(database, old):
-    """Moves a local SQLite database of this version into an empty PostgreSQL database."""
+def copy_current(database, old, existing):
+    """Moves a local SQLite database of version 6 or 7 into an empty PostgreSQL database."""
     total = 0
     with database.connect() as db:
         if db.execute("SELECT 1 FROM leads LIMIT 1").fetchone():
@@ -57,6 +57,8 @@ def copy_current(database, old):
         db.execute("DELETE FROM admin_users")
         db.execute("DELETE FROM site_settings")
         for table in COPY_TABLES:
+            if table not in existing:  # version 6 has no demo or partnership tables
+                continue
             rows = [{name: from_sqlite(name, row[name]) for name in row.keys()} for row in old.execute(f"SELECT * FROM {table}")]
             for row in rows:
                 values = {k: Jsonb(v) if k in ("report", "payload", "value") else v for k, v in row.items()}
@@ -79,7 +81,7 @@ def import_sqlite(database, path):
     except sqlite3.OperationalError:
         sys.exit(f"Could not open {path}.")
     if "popup_signups" in tables:
-        copy_current(database, old)
+        copy_current(database, old, tables)
         return
     done = {"leads": 0, "contacts": 0, "chats": 0, "events": 0}
     with database.connect() as db:

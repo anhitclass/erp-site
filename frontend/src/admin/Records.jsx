@@ -35,7 +35,10 @@ export const LISTS = {
       { label: 'Industry', cell: (r) => r.industry },
       { label: 'Problem', cell: (r) => r.problem, wide: true },
       { label: 'Messages', cell: (r) => r.messages },
-      { label: 'Progress', cell: (r) => <span className={`status ${r.completed ? 'status--won' : 'status--open'}`}>{r.completed ? 'Finished' : 'Left early'}</span> },
+      {
+        label: 'Progress',
+        cell: (r) => <span className={`status ${r.completed ? 'status--won' : 'status--open'}`}>{r.completed ? 'Finished' : 'Left early'}</span>,
+      },
       { label: 'Last message', cell: (r) => <time>{dateTime(r.updated_at)}</time>, narrow: true },
     ],
     filters: [{ key: 'completed', label: 'All chats', options: { true: 'Finished', false: 'Left early' } }],
@@ -67,6 +70,25 @@ export const LISTS = {
       status,
       created,
     ],
+    filters: [statusFilter],
+  },
+  demos: {
+    title: 'Demo call requests',
+    empty: 'No requests match.',
+    columns: [
+      who,
+      { label: 'Industry', cell: (r) => r.industry },
+      { label: 'Tools today', cell: (r) => list(r.tools) },
+      { label: 'Biggest headache', cell: (r) => r.headache, wide: true },
+      status,
+      created,
+    ],
+    filters: [statusFilter],
+  },
+  partnerships: {
+    title: 'Partnership enquiries',
+    empty: 'No enquiries match.',
+    columns: [who, { label: 'Audience', cell: (r) => r.audience }, { label: 'Idea', cell: (r) => r.idea, wide: true }, status, created],
     filters: [statusFilter],
   },
   contacts: {
@@ -103,7 +125,12 @@ export const LISTS = {
   activity: {
     title: 'Admin activity',
     empty: 'No activity matches.',
-    columns: [{ label: 'Admin', cell: (r) => <b>{r.username}</b> }, { label: 'Action', cell: (r) => r.action }, { label: 'Detail', cell: (r) => r.detail, wide: true }, { ...created, label: 'Time' }],
+    columns: [
+      { label: 'Admin', cell: (r) => <b>{r.username}</b> },
+      { label: 'Action', cell: (r) => r.action },
+      { label: 'Detail', cell: (r) => r.detail, wide: true },
+      { ...created, label: 'Time' },
+    ],
     filters: [],
   },
 };
@@ -112,9 +139,7 @@ export function Pager({ page, size, total, onPage }) {
   const pages = Math.max(1, Math.ceil(total / size));
   return (
     <div className="pager">
-      <span>
-        {total ? `${(page - 1) * size + 1} to ${Math.min(total, page * size)} of ${total}` : '0 records'}
-      </span>
+      <span>{total ? `${(page - 1) * size + 1} to ${Math.min(total, page * size)} of ${total}` : '0 records'}</span>
       <button type="button" className="icon-btn" aria-label="Previous page" disabled={page <= 1} onClick={() => onPage(page - 1)}>
         <CaretLeftIcon size={18} weight="bold" />
       </button>
@@ -221,7 +246,9 @@ export default function Records({ kind, initial, openLead, openChat, version }) 
             </tbody>
           </table>
         </div>
-        {data && !data.rows.length && <p className="empty">{data.total === 0 && !query.size ? 'Nothing here yet. New entries appear as visitors use the website.' : spec.empty}</p>}
+        {data && !data.rows.length && (
+          <p className="empty">{data.total === 0 && !query.size ? 'Nothing here yet. New entries appear as visitors use the website.' : spec.empty}</p>
+        )}
         {data && <Pager page={page} size={25} total={data.total} onPage={setPage} />}
       </div>
     </>

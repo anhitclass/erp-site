@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react';
 import {
-  ChartBarIcon, ChatsCircleIcon, ClipboardTextIcon, ClockCounterClockwiseIcon, DatabaseIcon, EnvelopeSimpleIcon, GearSixIcon,
-  LightningIcon, ListIcon, MegaphoneSimpleIcon, SignOutIcon, TreeStructureIcon, UsersThreeIcon,
+  CalendarCheckIcon,
+  ChartBarIcon,
+  ChatsCircleIcon,
+  ClipboardTextIcon,
+  ClockCounterClockwiseIcon,
+  DatabaseIcon,
+  EnvelopeSimpleIcon,
+  GearSixIcon,
+  HandshakeIcon,
+  LightningIcon,
+  ListIcon,
+  MegaphoneSimpleIcon,
+  SignOutIcon,
+  TreeStructureIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react';
 import Logo from '../components/Logo.jsx';
 import { TextField } from '../components/form.jsx';
@@ -15,6 +28,8 @@ import { Notice, api } from './lib.jsx';
 const MENU = [
   ['overview', 'Overview', ChartBarIcon],
   ['leads', 'All leads', UsersThreeIcon],
+  ['demos', 'Demo calls', CalendarCheckIcon],
+  ['partnerships', 'Partnerships', HandshakeIcon],
   ['chats', 'Sophia chats', ChatsCircleIcon],
   ['audits', 'ERP audits', ClipboardTextIcon],
   ['blueprints', 'Blueprints', TreeStructureIcon],
@@ -51,7 +66,14 @@ function SignIn({ onDone }) {
         <Logo />
         <h1>Admin sign in</h1>
         <TextField label="Username" autoComplete="username" value={form.username} onChange={(v) => setForm({ ...form, username: v })} required autoFocus />
-        <TextField label="Password" type="password" autoComplete="current-password" value={form.password} onChange={(v) => setForm({ ...form, password: v })} required />
+        <TextField
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={form.password}
+          onChange={(v) => setForm({ ...form, password: v })}
+          required
+        />
         <Notice>{error}</Notice>
         <button type="submit" className="btn btn--primary btn--lg" disabled={busy}>
           {busy ? 'Signing in' : 'Sign in'}
@@ -80,7 +102,9 @@ export default function Admin() {
     };
     window.addEventListener('admin-signed-out', signedOut);
     window.addEventListener('hashchange', onHash);
-    api('me').then((data) => setUser(data.username)).catch(signedOut);
+    api('me')
+      .then((data) => setUser(data.username))
+      .catch(signedOut);
     return () => {
       window.removeEventListener('admin-signed-out', signedOut);
       window.removeEventListener('hashchange', onHash);
@@ -125,7 +149,14 @@ export default function Admin() {
       <main className="main">
         {page === 'overview' && <Overview key={version} go={go} openLead={openLead} />}
         {LISTS[page] && (
-          <Records key={`${page}-${JSON.stringify(filters)}`} kind={page} initial={filters} version={version} openLead={openLead} openChat={(id) => setTarget({ chat: id })} />
+          <Records
+            key={`${page}-${JSON.stringify(filters)}`}
+            kind={page}
+            initial={filters}
+            version={version}
+            openLead={openLead}
+            openChat={(id) => setTarget({ chat: id })}
+          />
         )}
         {page === 'tables' && <Tables />}
         {page === 'settings' && <Settings me={user} />}

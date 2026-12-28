@@ -27,7 +27,10 @@ function PopupForm({ initial }) {
       className="card form-card"
       onSubmit={(e) => {
         e.preventDefault();
-        run(() => api('settings/popup', { method: 'PUT', body: { ...form, delaySeconds: Number(form.delaySeconds) } }), 'Popup saved. The website uses it from the next visit.');
+        run(
+          () => api('settings/popup', { method: 'PUT', body: { ...form, delaySeconds: Number(form.delaySeconds) } }),
+          'Popup saved. The website uses it from the next visit.',
+        );
       }}
     >
       <h2>Welcome popup</h2>
@@ -54,12 +57,25 @@ function PasswordForm() {
       className="card form-card"
       onSubmit={async (e) => {
         e.preventDefault();
-        if (await run(() => api('password', { method: 'POST', body: form }), 'Password changed. Other devices were signed out.')) setForm({ currentPassword: '', newPassword: '' });
+        if (await run(() => api('password', { method: 'POST', body: form }), 'Password changed. Other devices were signed out.'))
+          setForm({ currentPassword: '', newPassword: '' });
       }}
     >
       <h2>Your password</h2>
-      <TextField label="Current password" type="password" autoComplete="current-password" value={form.currentPassword} onChange={(v) => setForm({ ...form, currentPassword: v })} />
-      <TextField label="New password, at least 10 characters" type="password" autoComplete="new-password" value={form.newPassword} onChange={(v) => setForm({ ...form, newPassword: v })} />
+      <TextField
+        label="Current password"
+        type="password"
+        autoComplete="current-password"
+        value={form.currentPassword}
+        onChange={(v) => setForm({ ...form, currentPassword: v })}
+      />
+      <TextField
+        label="New password, at least 10 characters"
+        type="password"
+        autoComplete="new-password"
+        value={form.newPassword}
+        onChange={(v) => setForm({ ...form, newPassword: v })}
+      />
       <button type="submit" className="btn btn--primary">
         Change password
       </button>

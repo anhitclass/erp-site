@@ -40,11 +40,24 @@ export function useApi(path) {
   return { ...state, reload: useCallback(() => setVersion((n) => n + 1), []) };
 }
 
-export const TYPES = { erp_audit: 'ERP audit', erp_blueprint: 'Blueprint', chat: 'Sophia chat', contact: 'Contact form', popup: 'Popup' };
+export const TYPES = {
+  erp_audit: 'ERP audit',
+  erp_blueprint: 'Blueprint',
+  chat: 'Sophia chat',
+  contact: 'Contact form',
+  popup: 'Popup',
+  demo: 'Demo call',
+  partnership: 'Partnership',
+};
 export const STATUSES = { new: 'New', contacted: 'Contacted', qualified: 'Qualified', won: 'Won', lost: 'Lost' };
 
 // Stored budget values, shown as plain figures.
-const BUDGETS = { 'Under ₹5 lakh': 'Under ₹5,00,000', '₹5-15 lakh': '₹5,00,000 to ₹15,00,000', '₹15-50 lakh': '₹15,00,000 to ₹50,00,000', '₹50 lakh+': '₹50,00,000 or more' };
+const BUDGETS = {
+  'Under ₹5 lakh': 'Under ₹5,00,000',
+  '₹5-15 lakh': '₹5,00,000 to ₹15,00,000',
+  '₹15-50 lakh': '₹15,00,000 to ₹50,00,000',
+  '₹50 lakh+': '₹50,00,000 or more',
+};
 export const budget = (value) => BUDGETS[value] || value;
 
 export function dateTime(value) {

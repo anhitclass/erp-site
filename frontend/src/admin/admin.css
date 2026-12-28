@@ -125,7 +125,7 @@ h1 {
 }
 
 .side__toggle:hover {
-  background: #1f2b66;
+  background: #4d1f55;
 }
 
 .side nav {
@@ -140,19 +140,19 @@ h1 {
   min-height: 44px;
   padding: 0 12px;
   border-radius: 10px;
-  color: #c3cce6;
+  color: #d6c6e4;
   font-size: var(--fs-sm);
   font-weight: 540;
   text-decoration: none;
 }
 
 .side nav a:hover {
-  background: #1a2558;
+  background: #4a1c50;
   color: #fff;
 }
 
 .side nav a[aria-current] {
-  background: #26337a;
+  background: #5c2c66;
   color: #fff;
 }
 
@@ -182,7 +182,7 @@ h1 {
   min-height: 44px;
   border: 0;
   background: none;
-  color: #c3cce6;
+  color: #d6c6e4;
   white-space: nowrap;
 }
 
@@ -435,8 +435,8 @@ time {
 }
 
 .status--lost {
-  background: #e8eaf0;
-  color: #4b5270;
+  background: #efe6f1;
+  color: #5d4a66;
 }
 
 /* Lists */
@@ -612,7 +612,7 @@ td b {
 }
 
 .nil {
-  color: #8088a5;
+  color: #8f7d98;
 }
 
 /* Side panel */
@@ -642,7 +642,7 @@ td b {
 }
 
 .drawer::backdrop {
-  background: rgb(10 17 48 / 45%);
+  background: rgb(35 8 38 / 45%);
 }
 
 .drawer__inner {

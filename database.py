@@ -23,6 +23,23 @@ except ImportError:  # python-dotenv is optional; real environment variables sti
     pass
 
 
+# Databases created before version 7 only allow the older lead types. The new ones are added once; no data changes.
+UPGRADE_LEAD_TYPES = """
+DO $$
+DECLARE rule RECORD;
+BEGIN
+    FOR rule IN SELECT conname FROM pg_constraint
+        WHERE conrelid = 'leads'::regclass AND contype = 'c'
+          AND pg_get_constraintdef(oid) LIKE '%lead_type%' AND pg_get_constraintdef(oid) NOT LIKE '%partnership%'
+    LOOP
+        EXECUTE format('ALTER TABLE leads DROP CONSTRAINT %I', rule.conname);
+        ALTER TABLE leads ADD CONSTRAINT leads_lead_type_check CHECK (lead_type IN
+            ('erp_audit', 'erp_blueprint', 'chat', 'contact', 'popup', 'demo', 'partnership'));
+    END LOOP;
+END $$
+"""
+
+
 class DatabaseUnavailable(Exception):
     """PostgreSQL could not be reached or refused the credentials."""
 
@@ -84,6 +101,7 @@ class Database:
                     # Several server processes may start together; only one creates the tables.
                     conn.execute("SELECT pg_advisory_xact_lock(727401)")
                     conn.execute(SCHEMA.read_text(encoding="utf-8"))
+                    conn.execute(UPGRADE_LEAD_TYPES)
             except psycopg.Error as error:
                 self.problem = explain(error)
                 self._retry_at = time.monotonic() + 5

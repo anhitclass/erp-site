@@ -50,8 +50,8 @@ async def read_payload(request):
     return data, None
 
 
-def validate_lead(data):
-    for key in ("company", "name", "email"):
+def validate_lead(data, required=("company", "name", "email")):
+    for key in required:
         if not isinstance(data.get(key), str) or not data[key].strip():
             return f"{key.capitalize()} is required."
     if not EMAIL_RE.fullmatch(data["email"].strip()) or len(data["email"]) > 254:
@@ -157,6 +157,33 @@ def create_app(database=None):
             return bad_request("Message is too long.")
         request_id = await run_in_threadpool(store.save_contact, database, data)
         return {"ok": True, "event": "contact_request", "requestId": request_id}
+
+    @app.post("/api/demo")
+    async def demo(request: Request):
+        """The "Book a demo call" form."""
+        data, error = await read_payload(request)
+        problem = error or validate_lead(data, ("name", "email"))
+        if problem:
+            return problem if error else bad_request(problem)
+        phone = str(data.get("phone") or "").strip()
+        if phone and not valid_phone(phone):
+            return bad_request("Enter a valid phone number with country code.")
+        if not text_list(data.get("tools", [])):
+            return bad_request("Invalid tools list.")
+        if len(str(data.get("headache") or "")) > 1200:
+            return bad_request("Please keep the description under 1200 characters.")
+        return {"ok": True, "event": "demo_request", "leadId": await run_in_threadpool(store.save_demo, database, data)}
+
+    @app.post("/api/partnership")
+    async def partnership(request: Request):
+        """The "Partnership evaluation" form."""
+        data, error = await read_payload(request)
+        problem = error or validate_lead(data, ("name", "email"))
+        if problem:
+            return problem if error else bad_request(problem)
+        if len(str(data.get("audience") or "")) > 500 or len(str(data.get("idea") or "")) > 2000:
+            return bad_request("Please shorten your answer.")
+        return {"ok": True, "event": "partnership_request", "leadId": await run_in_threadpool(store.save_partnership, database, data)}
 
     @app.post("/api/popup")
     async def popup(request: Request):

@@ -4,6 +4,7 @@ PostgreSQL uses the credentials in .env (or TEST_DATABASE_URL) in a separate sch
 which is dropped afterwards. Your own tables are never touched.
 """
 import os
+import sqlite3
 import tempfile
 import unittest
 
@@ -69,7 +70,8 @@ class SQLiteTests(unittest.TestCase):
         # Before the npm build, the backend explains how to build the frontend.
         # After the build, the Vite HTML loads the React root instead.
         if (FRONTEND_DIST / 'index.html').exists():
-            self.assertIn('id="root"', r.text)
+            self.assertIn('data-form="demo"', r.text)
+            self.assertIn('data-form="partnership"', r.text)
             self.assertEqual(self.client.get('/assets/xerp-manufacturing-showcase.png').status_code, 200)
         else:
             self.assertIn('npm run build', r.text)
@@ -185,6 +187,78 @@ class SQLiteTests(unittest.TestCase):
         bad = self.client.post('/api/contact', json={**payload, 'email': 'invalid'})
         self.assertEqual(bad.status_code, 400)
         self.assertEqual(self.rows('contact_requests'), 1)
+
+    def test_demo_form_storage(self):
+        payload = {'name': 'Alex', 'email': 'alex@example.org', 'phone': '+91 98765 43210', 'company': 'Example Knits',
+                   'industry': 'Garment / Factory', 'tools': ['Tally', 'WhatsApp'], 'headache': 'Order status is in three groups',
+                   'source': 'Demo call form'}
+        self.assertEqual(self.client.post('/api/demo', json=payload).status_code, 200)
+        row = self.one('SELECT l.*, d.tools, d.headache FROM demo_requests d JOIN leads l ON l.id = d.lead_id')
+        for key, value in payload.items():
+            self.assertEqual(row[key], value, key)
+        self.assertEqual(row['lead_type'], 'demo')
+        # Company and phone are optional. Name, email, phone and tools are checked.
+        self.assertEqual(self.client.post('/api/demo', json={'name': 'B', 'email': 'b@example.org'}).status_code, 200)
+        for change in ({'name': ' '}, {'email': 'bad'}, {'phone': '12'}, {'tools': 'Tally'}, {'headache': 'x' * 1201}):
+            self.assertEqual(self.client.post('/api/demo', json={**payload, **change}).status_code, 400, change)
+        self.assertEqual(self.rows('demo_requests'), 2)
+        self.assertEqual(self.rows('leads'), 2)
+
+    def test_partnership_form_storage(self):
+        payload = {'name': 'Riya', 'email': 'riya@example.org', 'audience': 'Garment owners', 'idea': 'A webinar'}
+        self.assertEqual(self.client.post('/api/partnership', json=payload).status_code, 200)
+        row = self.one('SELECT l.lead_type, l.name, l.email, p.audience, p.idea FROM partnership_requests p JOIN leads l ON l.id = p.lead_id')
+        self.assertEqual(row, {'lead_type': 'partnership', **payload})
+        for change in ({'name': ''}, {'email': 'bad'}, {'audience': 'x' * 501}, {'idea': 'x' * 2001}):
+            self.assertEqual(self.client.post('/api/partnership', json={**payload, **change}).status_code, 400, change)
+        self.assertEqual(self.rows('partnership_requests'), 1)
+
+    def test_new_forms_in_the_admin_panel(self):
+        self.client.post('/api/demo', json={'name': 'Alex', 'email': 'a@example.org', 'tools': ['Tally', 'UPI'], 'headache': 'Late reports'})
+        self.client.post('/api/partnership', json={'name': 'Riya', 'email': 'r@example.org', 'idea': 'A webinar'})
+        self.sign_in()
+        self.assertEqual(self.client.get('/api/admin/list/demos?q=late').json()['rows'][0]['tools'], ['Tally', 'UPI'])
+        partner = self.client.get('/api/admin/list/partnerships').json()['rows'][0]
+        self.assertEqual(self.client.get(f"/api/admin/leads/{partner['lead_id']}").json()['partnership']['idea'], 'A webinar')
+        self.assertIn('Tally, UPI', self.client.get('/api/admin/export/demos.csv').text)
+        self.assertEqual(self.client.delete(f"/api/admin/leads/{partner['lead_id']}").status_code, 200)
+        self.assertEqual(self.rows('partnership_requests'), 0)
+
+    def test_version_6_database_is_upgraded_without_losing_data(self):
+        self.client.post('/api/contact', json={'company': 'Old Co', 'name': 'Old', 'email': 'old@example.org', 'message': 'Keep me'})
+        for _ in range(2):
+            self.client.post('/api/popup', json={'email': f'p{_}@example.org', 'consent': True})
+        self.make_version_6()
+        with self.assertRaises(Exception):
+            with self.database.connect() as db:
+                db.execute("INSERT INTO leads (lead_type) VALUES ('demo')")
+        database = self.reopen()
+        with TestClient(create_app(database)) as client:
+            self.assertEqual(client.post('/api/demo', json={'name': 'New', 'email': 'new@example.org'}).status_code, 200)
+            with database.connect() as db:
+                rows = db.execute('SELECT l.id, l.name, c.message FROM leads l LEFT JOIN contact_requests c ON c.lead_id = l.id ORDER BY l.id').fetchall()
+                self.assertEqual((rows[0]['name'], rows[0]['message']), ('Old', 'Keep me'))
+                self.assertEqual(rows[-1]['name'], 'New')
+                self.assertGreater(rows[-1]['id'], 3)
+                self.assertEqual(db.execute('SELECT count(*) AS n FROM popup_signups').fetchone()['n'], 1)
+                db.execute('DELETE FROM leads WHERE id = %s', (rows[0]['id'],))
+                self.assertEqual(db.execute('SELECT count(*) AS n FROM contact_requests').fetchone()['n'], 0)
+        with self.assertRaises(Exception):
+            with self.database.connect() as db:
+                db.execute("INSERT INTO leads (lead_type) VALUES ('other')")
+
+    def make_version_6(self):
+        """Rebuilds the leads table with the version 6 rule, and removes the newest lead so its id must not come back."""
+        raw = sqlite3.connect(self.database.path, isolation_level=None)
+        sql = raw.execute("SELECT sql FROM sqlite_master WHERE name = 'leads'").fetchone()[0]
+        raw.executescript('DELETE FROM popup_signups WHERE lead_id = 3; DELETE FROM leads WHERE id = 3;'
+                          'DROP TABLE demo_requests; DROP TABLE partnership_requests; CREATE TABLE keep AS SELECT * FROM leads; DROP TABLE leads;'
+                          + sql.replace(", 'demo', 'partnership'", '') + '; INSERT INTO leads SELECT * FROM keep; DROP TABLE keep;'
+                          "UPDATE sqlite_sequence SET seq = 3 WHERE name = 'leads'")
+        raw.close()
+
+    def reopen(self):
+        return SQLiteDatabase(self.database.path)
 
     def test_optional_event_endpoint(self):
         result = self.client.post('/api/automation', json={'event': 'contact_form', 'payload': {'note': 'call back'}})
@@ -316,6 +390,17 @@ class PostgreSQLTests(SQLiteTests):
         reset(True)
         self.addCleanup(reset, False)
         return Database(make_conninfo(BASE, options="-c search_path=erp_test"))
+
+    def make_version_6(self):
+        with self.database.connect() as db:
+            db.execute('DELETE FROM leads WHERE id = 3')
+            db.execute('DROP TABLE demo_requests')
+            db.execute('DROP TABLE partnership_requests')
+            db.execute('ALTER TABLE leads DROP CONSTRAINT leads_lead_type_check')
+            db.execute("ALTER TABLE leads ADD CONSTRAINT leads_lead_type_check CHECK (lead_type IN ('erp_audit', 'erp_blueprint', 'chat', 'contact', 'popup'))")
+
+    def reopen(self):
+        return Database(self.database.conninfo)
 
 
 class WithoutDatabaseTests(unittest.TestCase):

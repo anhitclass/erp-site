@@ -29,13 +29,28 @@ const FACTS = {
     ['Integrations', (d) => d.integrations],
   ],
   contact: [['Message', (d) => d.message || 'No message']],
+  demo: [
+    ['Tools today', (d) => d.tools.join(', ') || 'Not chosen'],
+    ['Biggest daily headache', (d) => d.headache || 'Not given'],
+  ],
+  partnership: [
+    ['Audience', (d) => d.audience || 'Not given'],
+    ['Idea', (d) => d.idea || 'Not given'],
+  ],
   signup: [
     ['Wants to automate', (d) => d.interest || 'Not chosen'],
     ['Agreed to be contacted', (d) => (d.consent ? 'Yes' : 'No')],
     ['Times signed up', (d) => d.visits],
   ],
 };
-const TITLES = { audit: 'Audit answers', blueprint: 'Blueprint answers', contact: 'Contact request', signup: 'Popup signup' };
+const TITLES = {
+  audit: 'Audit answers',
+  blueprint: 'Blueprint answers',
+  contact: 'Contact request',
+  signup: 'Popup signup',
+  demo: 'Demo call request',
+  partnership: 'Partnership enquiry',
+};
 
 function Facts({ kind, data }) {
   const rows = FACTS[kind].map(([label, get]) => [label, get(data)]).filter(([, value]) => value !== '' && value != null);
@@ -151,7 +166,14 @@ function LeadForm({ lead, onSaved }) {
       </div>
       <label className="field">
         <span className="field__label">Notes</span>
-        <textarea className="input textarea" rows={3} maxLength={5000} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Only admins can see these" />
+        <textarea
+          className="input textarea"
+          rows={3}
+          maxLength={5000}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Only admins can see these"
+        />
       </label>
       <button type="button" className="btn btn--primary" onClick={() => save({ notes }, 'Notes saved.')} disabled={notes === lead.notes}>
         Save notes
@@ -201,12 +223,19 @@ export default function Detail({ target, onClose, onChanged, openLead }) {
             <header>
               <h2>{person.name || person.company || person.email || person.phone || 'Unfinished chat'}</h2>
               <p>
-                {[person.name && person.company, person.industry, data.lead ? `${TYPES[data.lead.lead_type]}` : 'Left before sharing contact details', dateTime(person.created_at)].filter(Boolean).join(', ')}
+                {[
+                  person.name && person.company,
+                  person.industry,
+                  data.lead ? `${TYPES[data.lead.lead_type]}` : 'Left before sharing contact details',
+                  dateTime(person.created_at),
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
               </p>
               <ContactLinks email={person.email} phone={person.phone} />
             </header>
             {data.lead && <LeadForm key={data.lead.id} lead={data.lead} onSaved={onChanged} />}
-            {['audit', 'blueprint', 'contact', 'signup'].map((kind) => data[kind] && <Facts key={kind} kind={kind} data={data[kind]} />)}
+            {['demo', 'partnership', 'audit', 'blueprint', 'contact', 'signup'].map((kind) => data[kind] && <Facts key={kind} kind={kind} data={data[kind]} />)}
             {(data.audit || data.blueprint) && <Report report={(data.audit || data.blueprint).report} />}
             {chat && <Transcript messages={chat.messages} />}
             {data.related?.length > 0 && (
