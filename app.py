@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
+import notify
 import store
 from admin import create_first_admin, make_router
 from database import ROOT, DatabaseUnavailable, open_database
@@ -134,7 +135,9 @@ def create_app(database=None):
             return problem if error else bad_request(problem)
         if not text_list(data.get("problems", [])):
             return bad_request("Invalid problems list.")
-        return {"ok": True, "event": "erp_audit", **await run_in_threadpool(store.save_audit, database, data)}
+        result = await run_in_threadpool(store.save_audit, database, data)
+        notify.lead_alert("ERP audit", data, result.get("leadId"))
+        return {"ok": True, "event": "erp_audit", **result}
 
     @app.post("/api/erp-blueprint")
     async def erp_blueprint(request: Request):
@@ -145,7 +148,9 @@ def create_app(database=None):
         for field in ("modules", "platforms"):
             if not text_list(data.get(field, [])):
                 return bad_request(f"Invalid {field} list.")
-        return {"ok": True, "event": "erp_blueprint", **await run_in_threadpool(store.save_blueprint, database, data)}
+        result = await run_in_threadpool(store.save_blueprint, database, data)
+        notify.lead_alert("ERP blueprint request", data, result.get("leadId"))
+        return {"ok": True, "event": "erp_blueprint", **result}
 
     @app.post("/api/contact")
     async def contact(request: Request):
@@ -156,6 +161,7 @@ def create_app(database=None):
         if len(str(data.get("message") or "")) > 1200:
             return bad_request("Message is too long.")
         request_id = await run_in_threadpool(store.save_contact, database, data)
+        notify.lead_alert("contact message", data, request_id)
         return {"ok": True, "event": "contact_request", "requestId": request_id}
 
     @app.post("/api/demo")
@@ -172,7 +178,9 @@ def create_app(database=None):
             return bad_request("Invalid tools list.")
         if len(str(data.get("headache") or "")) > 1200:
             return bad_request("Please keep the description under 1200 characters.")
-        return {"ok": True, "event": "demo_request", "leadId": await run_in_threadpool(store.save_demo, database, data)}
+        lead_id = await run_in_threadpool(store.save_demo, database, data)
+        notify.lead_alert("demo booking", data, lead_id)
+        return {"ok": True, "event": "demo_request", "leadId": lead_id}
 
     @app.post("/api/partnership")
     async def partnership(request: Request):
@@ -183,7 +191,9 @@ def create_app(database=None):
             return problem if error else bad_request(problem)
         if len(str(data.get("audience") or "")) > 500 or len(str(data.get("idea") or "")) > 2000:
             return bad_request("Please shorten your answer.")
-        return {"ok": True, "event": "partnership_request", "leadId": await run_in_threadpool(store.save_partnership, database, data)}
+        lead_id = await run_in_threadpool(store.save_partnership, database, data)
+        notify.lead_alert("partnership enquiry", data, lead_id)
+        return {"ok": True, "event": "partnership_request", "leadId": lead_id}
 
     @app.post("/api/popup")
     async def popup(request: Request):
@@ -200,6 +210,7 @@ def create_app(database=None):
         if data.get("consent") is not True:
             return bad_request("Please agree to be contacted.")
         await run_in_threadpool(store.save_popup, database, data)
+        notify.lead_alert("popup signup", data)
         return {"ok": True, "event": "popup"}
 
     @app.post("/api/chat")
