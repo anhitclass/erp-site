@@ -37,6 +37,9 @@ h2{font-size:34px;margin:56px 0 8px;text-align:center}.sub{text-align:center;fon
 .step b.num{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#B45309;color:#fff;align-items:center;justify-content:center;font-size:18px}
 .step h3{margin:12px 0 8px}.step p{margin:0;line-height:1.6}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:22px 0}
+.heroimg{width:100%;border-radius:28px;box-shadow:0 24px 60px rgba(59,18,63,.22);margin:26px 0}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.88);border-radius:18px;overflow:hidden}th,td{padding:15px 18px;text-align:left;border-bottom:1px solid #E8C47A}th{background:#3B123F;color:#FFF7ED}
+.formcard{background:#3B123F;color:#FFF7ED;border-radius:28px;padding:36px;margin:34px auto;max-width:880px}.formcard h2{color:#FFF7ED;margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.formcard label{font-size:14px;font-weight:700}.formcard input,.formcard textarea,.formcard select{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid #E8C47A;font:inherit}.formcard button{margin-top:18px;border:0;cursor:pointer;font:inherit}.formmsg{margin-top:14px;font-weight:700}
 .faq{max-width:840px;margin:0 auto}.faq details{background:rgba(255,255,255,.88);border:1px solid #E8C47A;border-radius:16px;padding:18px 20px;margin:10px 0}
 .faq summary{font-weight:800;cursor:pointer;font-size:17px}.faq p{line-height:1.65}
 .cta{text-align:center;background:#3B123F;color:#FFF7ED;border-radius:28px;padding:44px 24px;margin:56px 0 0}
@@ -49,7 +52,8 @@ footer{margin-top:44px;font-size:14px;line-height:1.8;text-align:center}
 <div class="eyebrow">Midezo Cloud · VPS Hosting</div>
 <h1>Power your business with <span class="gold">high-performance VPS hosting</span></h1>
 <p class="lead">Looking for reliable, fast and affordable VPS hosting? Get powerful server infrastructure, set up and looked after for you, starting at just ₹999 a month.</p>
-<p><a class="btn gold" href="mailto:rohit.kumar@midezo.com?subject=Midezo%20Cloud%20VPS%20enquiry">Get started today</a><a class="btn" href="mailto:rohit.kumar@midezo.com?subject=Free%20server%20audit%20request">Free server audit</a></p>
+<p><a class="btn gold" href="mailto:rohit.kumar@midezo.com?subject=Midezo%20Cloud%20VPS%20enquiry">Get started today</a><a class="btn" href="#audit">Free server audit</a></p>
+<img class="heroimg" src="/assets/cloud-hero.webp" alt="Midezo Cloud server dashboard showing performance, storage and network speed">
 <div class="stats">
 <div class="stat"><b>₹999</b><span>per month onwards</span></div>
 <div class="stat"><b>2 vCPU</b><span>powerful processing</span></div>
@@ -82,13 +86,59 @@ footer{margin-top:44px;font-size:14px;line-height:1.8;text-align:center}
 </ul>
 <a class="btn light" href="mailto:rohit.kumar@midezo.com?subject=Midezo%20Cloud%20VPS%20enquiry">Get started today</a>
 </section>
+<h2>Shared hosting vs Midezo Cloud VPS</h2>
+<p class="sub">This is why busy client sites move to VPS.</p>
+<table><tr><th>What matters</th><th>Shared hosting</th><th>Midezo Cloud VPS</th></tr>
+<tr><td>Speed</td><td>Shared with many other sites</td><td>Your own 2 vCPU and 4 GB RAM</td></tr>
+<tr><td>Storage</td><td>Slow shared disk</td><td>100 GB fast NVMe storage</td></tr>
+<tr><td>Bandwidth</td><td>Often limited</td><td>Unlimited, 1 Gbps network</td></tr>
+<tr><td>Control</td><td>Limited settings</td><td>Control panel included</td></tr>
+<tr><td>Migration</td><td>You move sites yourself</td><td>Free migration by our team</td></tr>
+<tr><td>Support</td><td>Ticket queue</td><td>24x7x365 technical support</td></tr></table>
 <h2>Start free, before you pay anything</h2>
 <p class="sub">Not sure if your current hosting is the problem? Let us check first. No charge, no pressure.</p>
 <div class="grid">
-<div class="card"><div class="ic">🔍</div><h3>Free server audit</h3><p>We check your current server or hosting: speed, storage, security and where it is slowing you down. You get a clear report of what we find.</p><p style="margin-top:14px"><a class="btn gold" href="mailto:rohit.kumar@midezo.com?subject=Free%20server%20audit%20request">Book free audit</a></p></div>
+<div class="card"><div class="ic">🔍</div><h3>Free server audit</h3><p>We check your current server or hosting: speed, storage, security and where it is slowing you down. You get a clear report of what we find.</p><p style="margin-top:14px"><a class="btn gold" href="#audit">Book free audit</a></p></div>
 <div class="card"><div class="ic">💬</div><h3>Free consultation</h3><p>Talk to us about your websites or app. We will tell you honestly what server you need, and what you do not need to pay for.</p><p style="margin-top:14px"><a class="btn gold" href="mailto:rohit.kumar@midezo.com?subject=Free%20consultation%20request">Book free consultation</a></p></div>
 <div class="card"><div class="ic">🚚</div><h3>Free migration plan</h3><p>We plan your move step by step, so your sites shift with minimum downtime and no surprises.</p><p style="margin-top:14px"><a class="btn gold" href="mailto:rohit.kumar@midezo.com?subject=Free%20migration%20plan%20request">Get migration plan</a></p></div>
 </div>
+<section class="formcard" id="audit">
+<h2>Get your free server audit</h2>
+<p>Tell us about your website. We will check speed, storage, security and hosting cost, then send you a clear report. Free, with no pressure to buy.</p>
+<form id="auditForm">
+<div class="formgrid">
+<label>Your name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+<label>Company or agency<input name="company" autocomplete="organization" placeholder="Company name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="+91"></label>
+<label>Website to audit<input name="website" placeholder="yourwebsite.com"></label>
+<label>What do you need?
+<select name="need"><option>Free server audit</option><option>Free consultation</option><option>VPS hosting plan</option><option>Free migration</option></select></label>
+</div>
+<label style="display:block;margin-top:14px">Anything we should know?<textarea name="message" rows="3" placeholder="Current hosting, number of websites, any speed problem..."></textarea></label>
+<button class="btn gold" type="submit">Send my free audit request</button>
+<div class="formmsg" id="auditMsg" role="status"></div>
+</form>
+</section>
+<script>
+document.getElementById('auditForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var f = new FormData(e.target), msg = document.getElementById('auditMsg');
+  msg.textContent = 'Sending...';
+  try {
+    var r = await fetch('/api/demo', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+      name: f.get('name'), company: f.get('company') || '', email: f.get('email'), phone: f.get('phone') || '',
+      industry: 'Cloud / VPS', tools: [], source: 'Midezo Cloud free audit form',
+      headache: (f.get('need') || '') + ' | Website: ' + (f.get('website') || '') + ' | ' + (f.get('message') || '')
+    })});
+    if (!r.ok) throw new Error('failed');
+    msg.textContent = 'Thank you. Your free audit request is received. We will reply by email soon.';
+    e.target.reset();
+  } catch (err) {
+    msg.textContent = 'Sorry, the form could not send. Please email rohit.kumar@midezo.com instead.';
+  }
+});
+</script>
 <h2>Who is Midezo Cloud for?</h2>
 <p class="sub">If your website or app has outgrown shared hosting, this is your next step.</p>
 <div class="grid">
